@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { notFound } from "next/navigation";
 import heroDesktop from "@/assets/hero-desktop.jpg";
 import { HeroBackground } from "@/components/hero-background";
@@ -94,50 +94,84 @@ const icons = {
 
 const tones = {
   ink: "bg-ink text-shell shadow-[0_10px_30px_-10px_rgb(15_42_63/0.6)]",
-  light: "bg-white/85 text-ink ring-1 ring-ink/10 backdrop-blur-md shadow-[0_10px_30px_-12px_rgb(15_42_63/0.35)]",
+  light:
+    "bg-white/85 text-ink ring-1 ring-ink/10 backdrop-blur-md shadow-[0_10px_30px_-12px_rgb(15_42_63/0.35)] " +
+    "hover:bg-white focus-visible:bg-white data-[open]:bg-white",
   bronze: "bg-bronze text-white shadow-[0_10px_30px_-10px_rgb(176_125_79/0.7)]",
   whatsapp: "bg-[#25D366] text-white hover:bg-[#1EBE5B] shadow-[0_10px_30px_-10px_rgb(37_211_102/0.7)]",
 } as const;
 
 /*
- * Open width is capped so two pills always fit on one line, even on small phones:
- * 100vw - page padding (2 x 20px) - neighbour icon (48px) - gap (10px) - own icon (48px) - safety.
- * Longer text wraps to a second line inside the pill instead of pushing anything to a new line.
+ * Each pill sits in a fixed 48px slot (see Slot). When it opens it floats above its
+ * neighbours (z-index) instead of pushing them, so nothing ever moves or wraps.
+ * The open width is capped by the slot's --cap so the pill stays on screen;
+ * longer text wraps to a second line inside the pill.
  */
 const revealOuter =
   "max-w-0 overflow-hidden opacity-0 transition-[max-width,opacity] duration-500 ease-out " +
-  "group-hover:max-w-[min(20rem,calc(100vw-160px))] group-hover:opacity-100 " +
-  "group-focus-visible:max-w-[min(20rem,calc(100vw-160px))] group-focus-visible:opacity-100 " +
-  "group-data-[open]:max-w-[min(20rem,calc(100vw-160px))] group-data-[open]:opacity-100";
+  "group-hover:max-w-[min(20rem,var(--cap))] group-hover:opacity-100 " +
+  "group-focus-visible:max-w-[min(20rem,var(--cap))] group-focus-visible:opacity-100 " +
+  "group-data-[open]:max-w-[min(20rem,var(--cap))] group-data-[open]:opacity-100";
 
-const revealInner = "w-max max-w-[min(20rem,calc(100vw-160px))] py-1.5 pe-5 leading-tight";
+const revealInner = "w-max max-w-[min(20rem,var(--cap))] py-1.5 leading-tight";
 
 const pillBase =
-  "group inline-flex min-h-12 items-center overflow-hidden rounded-[1.5rem] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-bronze";
+  "group absolute top-0 inline-flex min-h-12 items-center overflow-hidden rounded-[1.5rem] outline-none " +
+  "transition-colors duration-300 hover:z-20 focus-visible:z-20 data-[open]:z-20 focus-visible:ring-2 focus-visible:ring-bronze";
+
+/** Normal pills grow toward the end; a `flip` pill (last in a row, phones only) grows toward the start. */
+const growEnd = { pill: "start-0", text: "pe-5" };
+const growFlip = {
+  pill: "start-0 max-md:start-auto max-md:end-0 max-md:flex-row-reverse",
+  text: "pe-5 max-md:pe-0 max-md:ps-5",
+};
+
+/**
+ * Fixed 48px slot. `index` = position in the row (gap 10px).
+ * --cap = room left to the screen edge: 100vw - page padding (40) - slots before - own icon (48) - safety (8).
+ * A flipped slot on phones may only grow back over the slots before it.
+ */
+function Slot({ index, flip, children }: { index: number; flip?: boolean; children: ReactNode }) {
+  const vars = {
+    "--cap-end": `calc(100vw - ${96 + index * 58}px)`,
+    "--cap-start": `${index * 58 - 8}px`,
+  } as CSSProperties;
+  return (
+    <div
+      style={vars}
+      className={`relative size-12 shrink-0 [--cap:var(--cap-end)] ${flip ? "max-md:[--cap:var(--cap-start)]" : ""}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 function IconLink({
   href,
   external,
   tone,
   icon,
+  flip,
   children,
 }: {
   href: string;
   external?: boolean;
   tone: keyof typeof tones;
   icon: ReactNode;
+  flip?: boolean;
   children: ReactNode;
 }) {
+  const grow = flip ? growFlip : growEnd;
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       data-reveal=""
-      className={`${pillBase} ${tones[tone]} text-sm font-medium tracking-wide`}
+      className={`${pillBase} ${grow.pill} ${tones[tone]} text-sm font-medium tracking-wide`}
     >
       <span className="grid size-12 shrink-0 place-items-center">{icon}</span>
       <span className={revealOuter}>
-        <span className={`${revealInner} block`}>{children}</span>
+        <span className={`${revealInner} ${grow.text} block`}>{children}</span>
       </span>
     </a>
   );
@@ -145,10 +179,10 @@ function IconLink({
 
 function IconChip({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
-    <div tabIndex={0} data-reveal="" className={`${pillBase} ${tones.light} cursor-default`}>
+    <div tabIndex={0} data-reveal="" className={`${pillBase} ${growEnd.pill} ${tones.light} cursor-default`}>
       <span className="grid size-12 shrink-0 place-items-center text-ink">{icon}</span>
       <span className={revealOuter}>
-        <span className={`${revealInner} flex flex-col gap-0.5`}>
+        <span className={`${revealInner} ${growEnd.text} flex flex-col gap-0.5`}>
           <span className="eyebrow text-[0.62rem] text-bronze">{label}</span>
           <span className="text-[13px] text-ink">{value}</span>
         </span>
@@ -224,30 +258,38 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </p>
 
             <div className="mt-6 flex flex-nowrap items-center gap-2.5 sm:mt-8">
-              <IconLink href={site.whatsApp.link} external tone="whatsapp" icon={icons.chat}>
-                {t.ctaWhatsApp}
-              </IconLink>
-              <IconLink href={`tel:${site.phone.e164}`} tone="light" icon={icons.phone}>
-                <span dir="ltr">{site.phone.display}</span>
-              </IconLink>
+              <Slot index={0}>
+                <IconLink href={site.whatsApp.link} external tone="whatsapp" icon={icons.chat}>
+                  {t.ctaWhatsApp}
+                </IconLink>
+              </Slot>
+              <Slot index={1}>
+                <IconLink href={`tel:${site.phone.e164}`} tone="light" icon={icons.phone}>
+                  <span dir="ltr">{site.phone.display}</span>
+                </IconLink>
+              </Slot>
             </div>
           </div>
         </div>
 
         {/* Booking chips (start-aligned) */}
         <div className="mx-auto w-full max-w-7xl px-5 pt-10 pb-8 md:px-10 md:pb-12">
-          {/* Two fixed rows of two: opening a pill never wraps its neighbour to another line */}
-          <div className="flex flex-col items-start gap-2.5">
-            <div className="flex flex-nowrap items-center gap-2.5">
+          {/* One line of four fixed slots: an open pill floats over its neighbours */}
+          <div className="flex flex-nowrap items-center gap-2.5">
+            <Slot index={0}>
               <IconChip icon={icons.pin} label={t.filter.destination} value={t.filter.destinationPlaceholder} />
+            </Slot>
+            <Slot index={1}>
               <IconChip icon={icons.villa} label={t.filter.stayType} value={t.filter.stayTypePlaceholder} />
-            </div>
-            <div className="flex flex-nowrap items-center gap-2.5">
+            </Slot>
+            <Slot index={2}>
               <IconChip icon={icons.guests} label={t.filter.guests} value={t.filter.guestsPlaceholder} />
-              <IconLink href={site.whatsApp.link} external tone="bronze" icon={icons.arrow}>
+            </Slot>
+            <Slot index={3} flip>
+              <IconLink href={site.whatsApp.link} external tone="bronze" icon={icons.arrow} flip>
                 {t.filter.submit}
               </IconLink>
-            </div>
+            </Slot>
           </div>
         </div>
       </section>
