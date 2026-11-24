@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import heroDesktop from "@/assets/hero-desktop.jpg";
 import { HeroBackground } from "@/components/hero-background";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { TapToReveal } from "@/components/tap-to-reveal";
 import { getDictionary } from "@/lib/dictionaries";
 import { hasLocale, localeInfo, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -105,6 +106,7 @@ function ContactCard({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      data-reveal=""
       className="group relative flex flex-col gap-3 py-8 md:px-8 md:first:ps-0 md:last:pe-0 outline-none"
     >
       <div className="flex items-center justify-between text-ink-soft">
@@ -119,17 +121,17 @@ function ContactCard({
 
       <span
         dir={valueDir}
-        className="font-display text-[1.75rem] leading-tight font-medium text-ink break-words transition-colors duration-300 group-hover:text-bronze rtl:text-right"
+        className="font-display text-[1.75rem] leading-tight font-medium text-ink break-words transition-colors duration-300 group-hover:text-bronze group-data-[open]:text-bronze rtl:text-right"
       >
         {value}
       </span>
 
-      {/* Hidden on devices that can hover; always shown on touch screens */}
-      <span className="grid grid-rows-[1fr] opacity-100 transition-all duration-300 ease-out [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
+      {/* Hidden until hover (mouse), focus (keyboard) or tap (touch, via TapToReveal) */}
+      <span className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 group-data-[open]:grid-rows-[1fr] group-data-[open]:opacity-100">
         <span className="overflow-hidden text-sm leading-relaxed text-ink-soft">{detail}</span>
       </span>
 
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left rtl:origin-right scale-x-0 bg-bronze transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100 md:inset-x-8 md:group-first:start-0 md:group-last:end-0" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left rtl:origin-right scale-x-0 bg-bronze transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100 group-data-[open]:scale-x-100 md:inset-x-8 md:group-first:start-0 md:group-last:end-0" />
     </a>
   );
 }
@@ -191,9 +193,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         {/* Headline */}
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 py-14 md:px-10 md:py-20">
-          <div className="max-w-2xl">
-            <p className="eyebrow flex items-center gap-3 text-ink/70">
-              <span className="h-px w-8 bg-bronze" aria-hidden="true" />
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow whitespace-nowrap text-ink/70 max-sm:text-[min(0.72rem,2.55vw)] max-sm:tracking-[0.06em]">
               {t.badge}
             </p>
 
@@ -201,11 +202,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t.heroTitle}
             </h1>
 
-            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-ink/75 md:text-base">
+            <p className="mx-auto mt-6 max-w-lg text-[15px] leading-relaxed text-ink/75 md:text-base">
               {t.heroSubtitle}
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
               <a
                 href={site.whatsApp.link}
                 target="_blank"
@@ -233,13 +234,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <div
                 key={i}
                 tabIndex={0}
-                className="group/field flex flex-col gap-1 border-b border-ink/10 px-6 py-4 outline-none transition-colors duration-300 hover:bg-sand/40 focus-visible:bg-sand/40 md:border-b-0 md:border-e md:py-5"
+                data-reveal=""
+                className="group/field flex cursor-default flex-col gap-1 border-b border-ink/10 px-6 py-4 outline-none transition-colors duration-300 hover:bg-sand/40 focus-visible:bg-sand/40 data-[open]:bg-sand/40 md:border-b-0 md:border-e md:py-5"
               >
-                <span className="eyebrow text-ink-soft transition-colors duration-300 group-hover/field:text-bronze">
+                <span className="eyebrow text-ink-soft transition-colors duration-300 group-hover/field:text-bronze group-data-[open]/field:text-bronze">
                   {field.label}
                 </span>
-                {/* Hidden on devices that can hover; always shown on touch screens */}
-                <span className="text-[13px] text-ink transition-all duration-300 ease-out [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:opacity-0 group-hover/field:translate-y-0 group-hover/field:opacity-100 group-focus-visible/field:translate-y-0 group-focus-visible/field:opacity-100">
+                {/* Hidden until hover (mouse), focus (keyboard) or tap (touch, via TapToReveal) */}
+                <span className="translate-y-1 text-[13px] text-ink opacity-0 transition-all duration-300 ease-out group-hover/field:translate-y-0 group-hover/field:opacity-100 group-focus-visible/field:translate-y-0 group-focus-visible/field:opacity-100 group-data-[open]/field:translate-y-0 group-data-[open]/field:opacity-100">
                   {field.value}
                 </span>
               </div>
@@ -259,7 +261,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* ================= CONTACT ================= */}
       <section className="mx-auto w-full max-w-7xl px-5 py-20 md:px-10 md:py-28">
-        <h2 className="font-display max-w-xl text-4xl leading-tight font-medium text-ink text-balance md:text-5xl">
+        <h2 className="font-display mx-auto max-w-2xl text-center text-4xl leading-tight font-medium text-ink text-balance md:text-5xl">
           {t.contactTitle}
         </h2>
 
@@ -310,6 +312,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
       </footer>
+
+      <TapToReveal />
 
       <script
         type="application/ld+json"
