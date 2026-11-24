@@ -7,13 +7,6 @@ const nextConfig: NextConfig = {
     // 85 is used for the full-screen hero photo
     qualities: [75, 85],
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-      },
-    },
-  },
 };
 
 export default nextConfig;
