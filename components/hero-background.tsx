@@ -30,13 +30,10 @@ export function HeroBackground({ alt }: { alt: string }) {
         />
       </picture>
 
-      {/* Light wash behind the centered headline */}
-      <div className="absolute inset-0 hidden md:block bg-[radial-gradient(ellipse_60%_55%_at_50%_42%,rgb(251_248_243/0.85),rgb(251_248_243/0.45)_60%,transparent_100%)]" />
-      <div className="absolute inset-0 hidden md:block bg-linear-to-b from-shell/50 via-transparent via-40% to-transparent" />
-      {/* Mobile: wash from the top, where the text sits on the sky */}
-      <div className="absolute inset-0 md:hidden bg-linear-to-b from-shell/75 via-shell/30 via-40% to-transparent to-60%" />
-      {/* Blend the beach into the page below */}
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-shell to-transparent" />
+      {/* Soft wash on the text side only (start side; mirrored in RTL), photo stays clear */}
+      <div className="absolute inset-0 hidden md:block bg-linear-to-r rtl:bg-linear-to-l from-shell/70 via-shell/25 via-35% to-transparent to-55%" />
+      {/* Mobile: light wash at the top, where the text sits on the sky */}
+      <div className="absolute inset-0 md:hidden bg-linear-to-b from-shell/60 via-shell/15 via-35% to-transparent to-50%" />
     </div>
   );
 }

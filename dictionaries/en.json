@@ -5,7 +5,7 @@
   },
   "badge": "Luxury Seaside Holidays & Bespoke Escapes",
   "heroTitle": "Unrivaled Comfort & Elegance on the World's Best Coastlines",
-  "heroSubtitle": "Your exclusive portal for booking handpicked beach villas, 5-star seaside resorts, and private yacht charters with personalized care.",
+  "heroSubtitle": "Your exclusive booking portal for handpicked beach villas & 5-star seaside resorts.",
   "ctaWhatsApp": "Chat & Book via WhatsApp",
   "ctaCall": "Call Us Directly",
   "languageLabel": "Language",
@@ -19,12 +19,5 @@
     "guestsPlaceholder": "Family (3-5 Guests)",
     "submit": "Inquire & Book Instantly"
   },
-  "contactTitle": "Contact Our Concierge Today",
-  "callUs": "Direct Call",
-  "callUsDesc": "Speak immediately with our reservations team",
-  "whatsApp": "WhatsApp Concierge",
-  "whatsAppDesc": "Fastest response and instant booking help",
-  "emailUs": "Email Inquiries",
-  "emailDesc": "For detailed quotes and custom itineraries",
   "footerRights": "All rights reserved. holidaysas.com managed by D@yDok."
 }
