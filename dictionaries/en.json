@@ -1,11 +1,90 @@
 {
   "meta": {
-    "title": "holidaysas.com — Have a nice time",
-    "description": "Seaside holidays with D@yDok. Call +20 157827400 or write to info@holidaysas.com."
+    "title": "HolidaysAS — Luxury Seaside Holidays & Bespoke Escapes | D@yDok",
+    "description": "Experience handpicked seaside retreats, private villas, and bespoke vacations with D@yDok. Book now on WhatsApp or call +20 157827400."
   },
-  "callUs": "Call us",
-  "emailUs": "Write to us",
-  "tagline": "Have a nice time by {brand}",
+  "badge": "Luxury Seaside Holidays & Bespoke Escapes",
+  "heroTitle": "Unrivaled Comfort & Elegance on the World's Best Coastlines",
+  "heroSubtitle": "Your exclusive portal for booking handpicked beach villas, 5-star seaside resorts, and private yacht charters with personalized care.",
+  "tagline": "Have a nice time with {brand}",
+  "ctaWhatsApp": "Chat & Book via WhatsApp",
+  "ctaCall": "Call Us Directly",
   "languageLabel": "Language",
-  "heroAlt": "Two striped deck chairs on the beach facing a calm blue sea"
+  "heroAlt": "Idyllic turquoise seaside with sun loungers on white sand",
+  "filter": {
+    "title": "Find Your Dream Holiday",
+    "destination": "Destination",
+    "destinationPlaceholder": "Red Sea & El Gouna",
+    "stayType": "Stay Type",
+    "stayTypePlaceholder": "Private Pool Beach Villa",
+    "guests": "Guests",
+    "guestsPlaceholder": "Family (3-5 Guests)",
+    "submit": "Inquire & Book Instantly"
+  },
+  "destinationsTitle": "Curated Stays & Destinations",
+  "destinationsSubtitle": "An exclusive selection of premier waterfront properties designed for relaxation, privacy, and distinction.",
+  "destinations": [
+    {
+      "title": "Private Beachfront Villas",
+      "desc": "Panoramic 180° sea views with private swimming pools and ultimate privacy for families and VIPs.",
+      "tag": "Most Popular",
+      "rating": "4.98",
+      "features": [
+        "Private Pool",
+        "Direct Beach Access",
+        "Concierge Service"
+      ]
+    },
+    {
+      "title": "5-Star Luxury Suites",
+      "desc": "All-inclusive premier resort accommodations, gourmet dining, and pristine tranquil beaches.",
+      "tag": "All-Inclusive",
+      "rating": "4.95",
+      "features": [
+        "Sandy Beach",
+        "Spa & Fine Dining",
+        "Water Sports"
+      ]
+    },
+    {
+      "title": "Private Yacht Charters",
+      "desc": "Exclusive sailing excursions to crystal-clear islands and coral reefs with professional crew.",
+      "tag": "VIP Charter",
+      "rating": "5.0",
+      "features": [
+        "Experienced Crew",
+        "Diving & Snorkeling",
+        "Gourmet Catering"
+      ]
+    }
+  ],
+  "whyTitle": "Why Choose HolidaysAS?",
+  "whySubtitle": "We take care of every single detail so your holiday is nothing short of extraordinary.",
+  "whyList": [
+    {
+      "title": "Exclusive Beachfront Locations",
+      "desc": "Handpicked coastal sanctuaries offering maximum serenity, privacy, and scenic natural beauty."
+    },
+    {
+      "title": "24/7 Dedicated Concierge",
+      "desc": "A personal travel team at your service around the clock to organize and tailor every moment."
+    },
+    {
+      "title": "Guaranteed Best Value",
+      "desc": "Transparent pricing and exclusive packages delivering the highest standards of luxury."
+    },
+    {
+      "title": "Instant WhatsApp Booking",
+      "desc": "Direct, seamless booking and rapid confirmation with our advisors via phone or WhatsApp."
+    }
+  ],
+  "contactTitle": "Contact Our Concierge Today",
+  "contactSubtitle": "Our travel specialists are standing by to help you curate your perfect escape at any time.",
+  "callUs": "Direct Call",
+  "callUsDesc": "Speak immediately with our reservations team",
+  "whatsApp": "WhatsApp Concierge",
+  "whatsAppDesc": "Fastest response and instant booking help",
+  "emailUs": "Email Inquiries",
+  "emailDesc": "For detailed quotes and custom itineraries",
+  "footerRights": "All rights reserved. holidaysas.com managed by D@yDok."
 }

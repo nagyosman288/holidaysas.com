@@ -1,15 +1,22 @@
 import { localeInfo, locales, type Locale } from "@/lib/i18n";
 
+const flags: Record<Locale, string> = {
+  en: "🇬🇧",
+  it: "🇮🇹",
+  ru: "🇷🇺",
+  ar: "🇪🇬",
+  zh: "🇨🇳",
+};
+
 export function LanguageSwitcher({ current, label }: { current: Locale; label: string }) {
   return (
-    <nav aria-label={label}>
-      <ul className="flex items-center gap-0.5 rounded-full bg-white/35 p-1 shadow-sm ring-1 ring-white/60 backdrop-blur-md">
+    <nav aria-label={label} className="relative z-20">
+      <ul className="flex items-center gap-1 rounded-full bg-slate-900/70 p-1 shadow-lg shadow-black/30 ring-1 ring-white/15 backdrop-blur-xl">
         {locales.map((code) => {
           const info = localeInfo[code];
           const active = code === current;
           return (
             <li key={code}>
-              {/* Plain <a>: switching language reloads the page so <html lang/dir> update */}
               <a
                 href={`/${code}`}
                 hrefLang={info.htmlLang}
@@ -17,14 +24,15 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
                 dir={info.dir}
                 aria-label={info.name}
                 aria-current={active ? "page" : undefined}
-                className={`block rounded-full px-3 py-1.5 text-sm leading-none font-medium transition-colors md:px-3.5 md:py-2 ${
+                className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs md:text-sm font-medium transition-all duration-200 ${
                   active
-                    ? "bg-white text-sea-deep shadow-sm"
-                    : "text-navy hover:bg-white/55 focus-visible:bg-white/55"
+                    ? "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md shadow-sky-500/30 ring-1 ring-white/30"
+                    : "text-slate-300 hover:text-white hover:bg-white/10"
                 }`}
               >
-                <span className="md:hidden">{info.short}</span>
-                <span className="hidden md:inline">{info.name}</span>
+                <span className="text-xs leading-none select-none">{flags[code]}</span>
+                <span className="hidden sm:inline">{info.name}</span>
+                <span className="sm:hidden">{info.short}</span>
               </a>
             </li>
           );
