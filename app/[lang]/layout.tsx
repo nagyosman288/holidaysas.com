@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alexandria, Jost } from "next/font/google";
+import { Alexandria, Cormorant_Garamond, Jost, Noto_Naskh_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, localeInfo, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -20,12 +20,27 @@ const alexandria = Alexandria({
   preload: false,
 });
 
+// Cormorant Garamond: headlines (Latin + Cyrillic)
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+// Noto Naskh Arabic: Arabic headlines. Not preloaded, like Alexandria.
+const naskh = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-naskh",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5fb9ea",
+  themeColor: "#fbf8f3",
 };
 
 export function generateStaticParams() {
@@ -42,7 +57,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html
       lang={htmlLang}
       dir={dir}
-      className={`${jost.variable} ${alexandria.variable} antialiased`}
+      className={`${jost.variable} ${alexandria.variable} ${cormorant.variable} ${naskh.variable} antialiased`}
     >
       <body>{children}</body>
     </html>

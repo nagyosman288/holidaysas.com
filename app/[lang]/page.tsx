@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import heroDesktop from "@/assets/hero-desktop.jpg";
 import { HeroBackground } from "@/components/hero-background";
@@ -35,12 +36,108 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   };
 }
 
+/* ---------- Small line icons (1.5px stroke, inherit color) ---------- */
+
+const iconProps = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.5,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;
+
+function ChatIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg className={className} {...iconProps}>
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+    </svg>
+  );
+}
+
+function PhoneIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg className={className} {...iconProps}>
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+  );
+}
+
+function MailIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg className={className} {...iconProps}>
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+  );
+}
+
+function ArrowIcon({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg className={`${className} rtl:-scale-x-100`} {...iconProps}>
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  );
+}
+
+/* ---------- Contact card: label + value, details revealed on hover ---------- */
+
+function ContactCard({
+  href,
+  external,
+  icon,
+  label,
+  value,
+  valueDir,
+  detail,
+}: {
+  href: string;
+  external?: boolean;
+  icon: ReactNode;
+  label: string;
+  value: string;
+  valueDir?: "ltr";
+  detail: string;
+}) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="group relative flex flex-col gap-3 py-8 md:px-8 md:first:ps-0 md:last:pe-0 outline-none"
+    >
+      <div className="flex items-center justify-between text-ink-soft">
+        <span className="flex items-center gap-2.5">
+          {icon}
+          <span className="eyebrow">{label}</span>
+        </span>
+        <span className="text-ink/40 transition-all duration-300 group-hover:text-bronze group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+          <ArrowIcon />
+        </span>
+      </div>
+
+      <span
+        dir={valueDir}
+        className="font-display text-[1.75rem] leading-tight font-medium text-ink break-words transition-colors duration-300 group-hover:text-bronze rtl:text-right"
+      >
+        {value}
+      </span>
+
+      {/* Hidden on devices that can hover; always shown on touch screens */}
+      <span className="grid grid-rows-[1fr] opacity-100 transition-all duration-300 ease-out [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
+        <span className="overflow-hidden text-sm leading-relaxed text-ink-soft">{detail}</span>
+      </span>
+
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left rtl:origin-right scale-x-0 bg-bronze transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100 md:inset-x-8 md:group-first:start-0 md:group-last:end-0" />
+    </a>
+  );
+}
+
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
-
-  const [taglineBefore, taglineAfter = ""] = t.tagline.split("{brand}");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -55,378 +152,165 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     },
   };
 
+  const bookingFields = [
+    { label: t.filter.destination, value: t.filter.destinationPlaceholder },
+    { label: t.filter.stayType, value: t.filter.stayTypePlaceholder },
+    { label: t.filter.guests, value: t.filter.guestsPlaceholder },
+  ];
+
   return (
-    <main className="relative min-h-screen flex flex-col justify-between text-white selection:bg-amber-400 selection:text-slate-950 overflow-x-hidden">
-      <HeroBackground alt={t.heroAlt} />
+    <main className="min-h-screen bg-shell text-ink overflow-x-hidden">
+      {/* ================= HERO ================= */}
+      <section className="relative isolate flex min-h-svh flex-col">
+        <HeroBackground alt={t.heroAlt} />
 
-      {/* Navigation Header */}
-      <header className="relative z-30 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <a href={`/${lang}`} className="group flex items-center gap-3">
-          <div className="size-11 rounded-2xl bg-gradient-to-tr from-sky-400 via-blue-500 to-amber-300 p-0.5 shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform duration-300">
-            <div className="size-full bg-slate-950/90 rounded-[14px] flex items-center justify-center backdrop-blur-sm">
-              <svg className="size-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="4" fill="currentColor" fillOpacity="0.25" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="m4.93 4.93 1.41 1.41" />
-                <path d="m17.66 17.66 1.41 1.41" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-                <path d="m6.34 17.66-1.41 1.41" />
-                <path d="m19.07 4.93-1.41 1.41" />
-              </svg>
-            </div>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-brand font-extrabold text-2xl tracking-tight text-white group-hover:text-sky-300 transition-colors">
-              Holidays<span className="text-amber-300">AS</span>
+        {/* Header */}
+        <header className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 pt-6 md:px-10 md:pt-8">
+          <a href={`/${lang}`} dir="ltr" className="flex flex-col leading-none">
+            <span className="font-display text-[1.7rem] font-semibold tracking-tight text-ink">
+              Holidays<span className="text-bronze">AS</span>
             </span>
-            <span className="text-[11px] uppercase tracking-widest text-slate-300 font-medium">
-              by <span className="text-amber-200/90 font-semibold">{site.brand}</span>
+            <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.3em] text-ink/55">
+              by {site.brand}
             </span>
-          </div>
-        </a>
-
-        <div className="flex items-center gap-3">
-          <LanguageSwitcher current={lang} label={t.languageLabel} />
-
-          <a
-            href={site.whatsApp.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold ring-1 ring-emerald-500/40 backdrop-blur-md transition-all shadow-md hover:scale-105"
-          >
-            <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>WhatsApp</span>
           </a>
-        </div>
-      </header>
 
-      {/* Main Content Area */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 flex-1 flex flex-col justify-center">
-
-        {/* Hero Section */}
-        <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
-          
-          {/* Status Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/70 border border-white/15 backdrop-blur-xl shadow-xl shadow-black/30 mb-6">
-            <span className="relative flex size-2.5">
-              <span className="animate-ping absolute inline-flex size-full rounded-full bg-amber-400 opacity-75" />
-              <span className="relative inline-flex rounded-full size-2.5 bg-amber-400" />
-            </span>
-            <span className="text-xs sm:text-sm font-medium tracking-wide text-amber-200">
-              {t.badge}
-            </span>
-          </div>
-
-          {/* Grand Headline */}
-          <h1 className="font-brand text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.15] mb-6 text-white drop-shadow-2xl">
-            <span className="bg-gradient-to-r from-white via-sky-100 to-amber-200 bg-clip-text text-transparent">
-              {t.heroTitle}
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-base sm:text-xl text-slate-200 leading-relaxed max-w-2xl font-light mb-6 drop-shadow">
-            {t.heroSubtitle}
-          </p>
-
-          {/* Tagline Badge */}
-          <div className="inline-flex items-center gap-2 text-sm sm:text-base text-sky-200/90 font-medium bg-sky-950/50 px-5 py-2 rounded-full border border-sky-400/25 backdrop-blur-md mb-8">
-            <span>{taglineBefore}</span>
-            <strong className="text-amber-300 font-bold tracking-wide">{site.brand}</strong>
-            <span>{taglineAfter}</span>
-            <span aria-hidden="true" className="text-lg">🏖️</span>
-          </div>
-
-          {/* Dual Main CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <div className="flex items-center gap-4 md:gap-6">
+            <LanguageSwitcher current={lang} label={t.languageLabel} />
             <a
               href={site.whatsApp.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-bold text-base sm:text-lg shadow-xl shadow-emerald-500/25 ring-1 ring-white/25 transition-all duration-300 hover:scale-105 active:scale-95"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-[13px] font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-shell"
             >
-              <svg className="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                <path d="M8 12h.01" />
-                <path d="M12 12h.01" />
-                <path d="M16 12h.01" />
-              </svg>
-              <span>{t.ctaWhatsApp}</span>
-            </a>
-
-            <a
-              href={`tel:${site.phone.e164}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-slate-900/70 hover:bg-slate-900/90 border border-white/20 hover:border-amber-400/50 text-white font-semibold text-base sm:text-lg backdrop-blur-xl shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
-            >
-              <svg className="size-5 shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              <span dir="ltr">{site.phone.display}</span>
+              <ChatIcon className="size-4" />
+              WhatsApp
             </a>
           </div>
-        </div>
+        </header>
 
-        {/* Quick Vacation Finder / Interactive Booking Inquiry Bar */}
-        <div className="mt-14 sm:mt-20 max-w-5xl mx-auto w-full">
-          <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/75 border border-white/15 backdrop-blur-2xl shadow-2xl shadow-black/40">
-            <h2 className="text-lg sm:text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <span className="size-2.5 rounded-full bg-amber-400" />
-              <span>{t.filter.title}</span>
-            </h2>
+        {/* Headline */}
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 py-14 md:px-10 md:py-20">
+          <div className="max-w-2xl">
+            <p className="eyebrow flex items-center gap-3 text-ink/70">
+              <span className="h-px w-8 bg-bronze" aria-hidden="true" />
+              {t.badge}
+            </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-center">
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                  {t.filter.destination}
-                </span>
-                <span className="text-sm sm:text-base text-white font-medium">
-                  {t.filter.destinationPlaceholder}
-                </span>
-              </div>
+            <h1 className="font-display mt-6 text-[2.6rem] leading-[1.04] font-medium tracking-[-0.01em] text-ink text-balance sm:text-6xl lg:text-[4.25rem]">
+              {t.heroTitle}
+            </h1>
 
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-center">
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                  {t.filter.stayType}
-                </span>
-                <span className="text-sm sm:text-base text-white font-medium">
-                  {t.filter.stayTypePlaceholder}
-                </span>
-              </div>
+            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-ink/75 md:text-base">
+              {t.heroSubtitle}
+            </p>
 
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-center">
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                  {t.filter.guests}
-                </span>
-                <span className="text-sm sm:text-base text-white font-medium">
-                  {t.filter.guestsPlaceholder}
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-5 flex justify-end">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href={site.whatsApp.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-400/20 transition-all duration-200 hover:scale-[1.02] active:scale-95"
+                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-ink px-7 text-sm font-medium tracking-wide text-shell shadow-[0_10px_30px_-10px_rgb(15_42_63/0.6)] transition-colors duration-300 hover:bg-[#1c4260]"
               >
-                <span>{t.filter.submit}</span>
-                <span className="text-lg">→</span>
+                <ChatIcon className="size-[18px]" />
+                {t.ctaWhatsApp}
+              </a>
+              <a
+                href={`tel:${site.phone.e164}`}
+                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-white/70 px-6 text-sm font-medium text-ink ring-1 ring-ink/10 backdrop-blur-md transition-colors duration-300 hover:bg-white hover:text-bronze"
+              >
+                <PhoneIcon className="size-[18px]" />
+                <span dir="ltr">{site.phone.display}</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Curated Stays / Destinations Grid */}
-        <div className="mt-20 sm:mt-24 max-w-6xl mx-auto w-full">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs uppercase tracking-widest text-amber-300 font-semibold mb-2 block">
-              {site.domain}
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
-              {t.destinationsTitle}
-            </h2>
-            <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
-              {t.destinationsSubtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {t.destinations.map((dest, idx) => (
+        {/* Booking bar */}
+        <div className="mx-auto w-full max-w-7xl px-5 pb-10 md:px-10 md:pb-14">
+          <div className="grid grid-cols-1 overflow-hidden rounded-2xl bg-white/90 shadow-[0_30px_80px_-30px_rgb(15_42_63/0.45)] ring-1 ring-ink/5 backdrop-blur-md md:grid-cols-[1fr_1fr_1fr_auto]">
+            {bookingFields.map((field, i) => (
               <div
-                key={idx}
-                className="group relative flex flex-col rounded-3xl bg-slate-900/70 border border-white/15 hover:border-amber-400/50 backdrop-blur-xl p-6 sm:p-7 shadow-xl shadow-black/20 hover:-translate-y-1.5 transition-all duration-300"
+                key={i}
+                tabIndex={0}
+                className="group/field flex flex-col gap-1 border-b border-ink/10 px-6 py-4 outline-none transition-colors duration-300 hover:bg-sand/40 focus-visible:bg-sand/40 md:border-b-0 md:border-e md:py-5"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
-                    {dest.tag}
-                  </span>
-                  <div className="flex items-center gap-1 text-xs font-bold text-amber-300 bg-black/40 px-2.5 py-1 rounded-full border border-white/10">
-                    <span>★</span>
-                    <span>{dest.rating}</span>
-                  </div>
-                </div>
-
-                <h3 className="font-brand text-2xl font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">
-                  {dest.title}
-                </h3>
-                <p className="text-sm text-slate-300 leading-relaxed mb-6 font-light">
-                  {dest.desc}
-                </p>
-
-                {/* Features Badges */}
-                <div className="flex flex-wrap gap-2 mb-6 mt-auto">
-                  {dest.features.map((feat, fIdx) => (
-                    <span
-                      key={fIdx}
-                      className="text-xs px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 border border-white/10 font-medium"
-                    >
-                      {feat}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href={`https://wa.me/20157827400?text=Hello%20HolidaysAS,%20I%20am%20interested%20in:%20${encodeURIComponent(dest.title)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-white text-slate-200 text-sm font-semibold border border-white/15 transition-all duration-200"
-                >
-                  <span>{t.ctaWhatsApp}</span>
-                  <span>→</span>
-                </a>
+                <span className="eyebrow text-ink-soft transition-colors duration-300 group-hover/field:text-bronze">
+                  {field.label}
+                </span>
+                {/* Hidden on devices that can hover; always shown on touch screens */}
+                <span className="text-[13px] text-ink transition-all duration-300 ease-out [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:opacity-0 group-hover/field:translate-y-0 group-hover/field:opacity-100 group-focus-visible/field:translate-y-0 group-focus-visible/field:opacity-100">
+                  {field.value}
+                </span>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Why Choose HolidaysAS Section */}
-        <div className="mt-20 sm:mt-24 max-w-5xl mx-auto w-full">
-          <div className="text-center max-w-xl mx-auto mb-12">
-            <h2 className="text-3xl font-extrabold text-white mb-2">
-              {t.whyTitle}
-            </h2>
-            <p className="text-sm text-slate-300 font-light">
-              {t.whySubtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {t.whyList.map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-start gap-4 p-6 rounded-2xl bg-slate-950/60 border border-white/10 backdrop-blur-md"
-              >
-                <div className="size-10 rounded-xl bg-gradient-to-tr from-sky-500 to-amber-300 flex items-center justify-center text-slate-950 font-bold shrink-0">
-                  {idx + 1}
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed font-light">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Contact Hub (3 Modern Action Cards) */}
-        <div className="mt-20 sm:mt-24 max-w-5xl mx-auto w-full">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <h2 className="text-3xl font-extrabold text-white mb-2">
-              {t.contactTitle}
-            </h2>
-            <p className="text-sm text-slate-300 font-light">
-              {t.contactSubtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Phone Card */}
-            <a
-              href={`tel:${site.phone.e164}`}
-              className="group flex flex-col p-6 rounded-3xl bg-slate-900/75 hover:bg-slate-900 border border-white/10 hover:border-amber-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
-            >
-              <div className="size-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 mb-4 group-hover:scale-110 transition-transform">
-                <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </div>
-              <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                {t.callUs}
-              </span>
-              <span dir="ltr" className="font-brand text-2xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2">
-                {site.phone.display}
-              </span>
-              <span className="text-xs text-slate-300/80 mt-auto">
-                {t.callUsDesc}
-              </span>
-            </a>
-
-            {/* WhatsApp Card (Featured) */}
             <a
               href={site.whatsApp.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col p-6 rounded-3xl bg-gradient-to-b from-emerald-950/80 to-slate-900/90 hover:from-emerald-900/90 hover:to-slate-900 border border-emerald-500/40 hover:border-emerald-400 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ring-1 ring-emerald-500/20"
+              className="group m-2 inline-flex items-center justify-center gap-2 rounded-xl bg-bronze px-7 py-4 text-sm font-medium tracking-wide text-white transition-colors duration-300 hover:bg-[#9a6b40]"
             >
-              <div className="size-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300 mb-4 group-hover:scale-110 transition-transform">
-                <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                  <path d="M8 12h.01" />
-                  <path d="M12 12h.01" />
-                  <path d="M16 12h.01" />
-                </svg>
-              </div>
-              <span className="text-xs uppercase tracking-wider text-emerald-300/90 font-semibold mb-1">
-                {t.whatsApp}
-              </span>
-              <span className="font-brand text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors mb-2">
-                {t.ctaWhatsApp}
-              </span>
-              <span className="text-xs text-slate-200/80 mt-auto flex items-center gap-1">
-                <span>{t.whatsAppDesc}</span>
-                <span className="text-emerald-400 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform">→</span>
-              </span>
-            </a>
-
-            {/* Email Card */}
-            <a
-              href={`mailto:${site.email.address}`}
-              className="group flex flex-col p-6 rounded-3xl bg-slate-900/75 hover:bg-slate-900 border border-white/10 hover:border-sky-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
-            >
-              <div className="size-12 rounded-2xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-300 mb-4 group-hover:scale-110 transition-transform">
-                <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </div>
-              <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                {t.emailUs}
-              </span>
-              <span dir="ltr" className="font-brand text-xl font-bold text-white group-hover:text-sky-300 transition-colors mb-2 break-all">
-                {site.email.display}
-              </span>
-              <span className="text-xs text-slate-300/80 mt-auto">
-                {t.emailDesc}
-              </span>
+              {t.filter.submit}
+              <ArrowIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
             </a>
           </div>
         </div>
+      </section>
 
-      </div>
+      {/* ================= CONTACT ================= */}
+      <section className="mx-auto w-full max-w-7xl px-5 py-20 md:px-10 md:py-28">
+        <h2 className="font-display max-w-xl text-4xl leading-tight font-medium text-ink text-balance md:text-5xl">
+          {t.contactTitle}
+        </h2>
 
-      {/* Luxury Footer */}
-      <footer className="relative z-20 w-full border-t border-white/10 bg-slate-950/85 backdrop-blur-2xl py-8 mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-start">
-            <span className="font-brand font-bold text-white text-base">HolidaysAS</span>
-            <span className="hidden sm:inline">•</span>
+        <div className="mt-10 grid grid-cols-1 divide-y divide-ink/10 border-y border-ink/10 md:mt-14 md:grid-cols-3 md:divide-x md:divide-y-0 md:rtl:divide-x-reverse">
+          <ContactCard
+            href={`tel:${site.phone.e164}`}
+            icon={<PhoneIcon className="size-4" />}
+            label={t.callUs}
+            value={site.phone.display}
+            valueDir="ltr"
+            detail={t.callUsDesc}
+          />
+          <ContactCard
+            href={site.whatsApp.link}
+            external
+            icon={<ChatIcon className="size-4" />}
+            label={t.whatsApp}
+            value={t.ctaWhatsApp}
+            detail={t.whatsAppDesc}
+          />
+          <ContactCard
+            href={`mailto:${site.email.address}`}
+            icon={<MailIcon className="size-4" />}
+            label={t.emailUs}
+            value={site.email.display}
+            valueDir="ltr"
+            detail={t.emailDesc}
+          />
+        </div>
+      </section>
+
+      {/* ================= FOOTER ================= */}
+      <footer className="bg-ink text-shell/60">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-xs md:flex-row md:px-10">
+          <div className="flex flex-col items-center gap-1.5 md:flex-row md:gap-4">
+            <span dir="ltr" className="font-display text-lg font-semibold text-shell">
+              Holidays<span className="text-bronze">AS</span>
+            </span>
             <span>{t.footerRights}</span>
           </div>
-
-          <div className="flex items-center gap-4 text-xs font-medium">
-            <a href={`tel:${site.phone.e164}`} className="hover:text-amber-300 transition-colors">
+          <div className="flex items-center gap-5">
+            <a href={`tel:${site.phone.e164}`} dir="ltr" className="transition-colors hover:text-shell">
               {site.phone.display}
             </a>
-            <span>•</span>
-            <a href={`mailto:${site.email.address}`} className="hover:text-sky-300 transition-colors">
+            <a href={`mailto:${site.email.address}`} className="transition-colors hover:text-shell">
               {site.email.display}
-            </a>
-            <span>•</span>
-            <a href={site.whatsApp.link} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition-colors">
-              WhatsApp
             </a>
           </div>
         </div>
       </footer>
 
-      {/* Structured SEO Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

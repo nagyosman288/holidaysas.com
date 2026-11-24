@@ -1,17 +1,9 @@
 import { localeInfo, locales, type Locale } from "@/lib/i18n";
 
-const flags: Record<Locale, string> = {
-  en: "🇬🇧",
-  it: "🇮🇹",
-  ru: "🇷🇺",
-  ar: "🇪🇬",
-  zh: "🇨🇳",
-};
-
 export function LanguageSwitcher({ current, label }: { current: Locale; label: string }) {
   return (
-    <nav aria-label={label} className="relative z-20">
-      <ul className="flex items-center gap-1 rounded-full bg-slate-900/70 p-1 shadow-lg shadow-black/30 ring-1 ring-white/15 backdrop-blur-xl">
+    <nav aria-label={label}>
+      <ul className="flex items-center gap-0.5 text-[13px] font-medium tracking-wide">
         {locales.map((code) => {
           const info = localeInfo[code];
           const active = code === current;
@@ -22,17 +14,16 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
                 hrefLang={info.htmlLang}
                 lang={info.htmlLang}
                 dir={info.dir}
+                title={info.name}
                 aria-label={info.name}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs md:text-sm font-medium transition-all duration-200 ${
+                className={`relative block px-2 py-1.5 transition-colors duration-200 after:absolute after:inset-x-2 after:bottom-0.5 after:h-px after:origin-center after:bg-ink after:transition-transform after:duration-300 ${
                   active
-                    ? "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md shadow-sky-500/30 ring-1 ring-white/30"
-                    : "text-slate-300 hover:text-white hover:bg-white/10"
+                    ? "text-ink after:scale-x-100"
+                    : "text-ink/55 hover:text-ink after:scale-x-0 hover:after:scale-x-100"
                 }`}
               >
-                <span className="text-xs leading-none select-none">{flags[code]}</span>
-                <span className="hidden sm:inline">{info.name}</span>
-                <span className="sm:hidden">{info.short}</span>
+                {info.short}
               </a>
             </li>
           );

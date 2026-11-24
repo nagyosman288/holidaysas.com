@@ -6,13 +6,11 @@
   "badge": "Vacanze esclusive sul mare ed esperienze di lusso",
   "heroTitle": "Un mondo di comfort ed eleganza sulle coste più belle",
   "heroSubtitle": "Il tuo portale esclusivo per prenotare ville sul mare, resort di lusso e yacht privati con assistenza personalizzata.",
-  "tagline": "Buon divertimento con {brand}",
   "ctaWhatsApp": "Contatta e prenota su WhatsApp",
   "ctaCall": "Chiamaci subito",
   "languageLabel": "Lingua",
   "heroAlt": "Spiaggia idilliaca con acqua turchese e lettini prendisole",
   "filter": {
-    "title": "Trova la tua vacanza perfetta",
     "destination": "Destinazione",
     "destinationPlaceholder": "Mar Rosso & El Gouna",
     "stayType": "Tipo di soggiorno",
@@ -21,53 +19,7 @@
     "guestsPlaceholder": "Famiglia (3-5 ospiti)",
     "submit": "Richiedi e prenota subito"
   },
-  "destinationsTitle": "Soggiorni e mete selezionate",
-  "destinationsSubtitle": "Una selezione esclusiva di proprietà fronte mare progettate per il relax, la privacy e il prestigio.",
-  "destinations": [
-    {
-      "title": "Ville private fronte mare",
-      "desc": "Vista panoramica a 180° sul mare con piscina privata e massima riservatezza per famiglie e VIP.",
-      "tag": "Più richieste",
-      "rating": "4.98",
-      "features": ["Piscina privata", "Accesso diretto alla spiaggia", "Servizio Concierge"]
-    },
-    {
-      "title": "Suite in resort a 5 stelle",
-      "desc": "Soggiorno all-inclusive di alta gamma, ristorazione d'autore e spiagge sabbiose tranquille.",
-      "tag": "All-Inclusive",
-      "rating": "4.95",
-      "features": ["Spiaggia privata", "Spa e ristoranti", "Sport acquatici"]
-    },
-    {
-      "title": "Charter di yacht privati",
-      "desc": "Escursioni esclusive tra isole incontaminate e barriere coralline con equipaggio professionale.",
-      "tag": "VIP Charter",
-      "rating": "5.0",
-      "features": ["Equipaggio esperto", "Snorkeling e immersioni", "Catering gourmet"]
-    }
-  ],
-  "whyTitle": "Perché scegliere HolidaysAS?",
-  "whySubtitle": "Ci prendiamo cura di ogni dettaglio per rendere la tua vacanza indimenticabile.",
-  "whyList": [
-    {
-      "title": "Posizioni costiere esclusive",
-      "desc": "Rifugi balneari selezionati che offrono la massima serenità, privacy e bellezza naturale."
-    },
-    {
-      "title": "Concierge dedicato 24/7",
-      "desc": "Un team specializzato al tuo servizio in qualsiasi momento per ogni tua esigenza."
-    },
-    {
-      "title": "Miglior valore garantito",
-      "desc": "Prezzi chiari e offerte esclusive che assicurano i più alti standard di lusso."
-    },
-    {
-      "title": "Prenotazione rapida su WhatsApp",
-      "desc": "Contatto diretto e conferma immediata con i nostri esperti tramite WhatsApp o telefono."
-    }
-  ],
   "contactTitle": "Contatta il nostro Concierge",
-  "contactSubtitle": "I nostri esperti di viaggio sono a tua disposizione per creare il soggiorno ideale.",
   "callUs": "Chiamata diretta",
   "callUsDesc": "Parla subito con il nostro team prenotazioni",
   "whatsApp": "Concierge WhatsApp",

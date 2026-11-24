@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-brand: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
-  --color-sea-deep: #0a5d9c;
-  --color-navy: #163f69;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Noto Serif SC", "Songti SC", Georgia, serif;
+
+  --color-ink: #0f2a3f;
+  --color-ink-soft: #4a6274;
+  --color-shell: #fbf8f3;
+  --color-sand: #efe6d8;
+  --color-bronze: #b07d4f;
 }
 
-/* One font stack per script */
+/* One body font stack per script */
 html {
   font-family: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
 }
@@ -19,34 +24,35 @@ html:lang(zh) {
     "Noto Sans CJK SC", sans-serif;
 }
 
+/* Display (headline) font per script */
+html:lang(ar) .font-display {
+  font-family: var(--font-naskh), var(--font-alexandria), serif;
+}
+html:lang(ar) h1 {
+  line-height: 1.35;
+}
+
 body {
-  background: #020617;
-  color: #f8fafc;
+  background: var(--color-shell);
+  color: var(--color-ink);
   min-height: 100vh;
 }
 
-/* Soft shadow so white text stays readable on a light sky */
-@utility text-glow {
-  text-shadow:
-    0 1px 2px rgb(8 52 92 / 0.35),
-    0 0 28px rgb(8 52 92 / 0.25);
+::selection {
+  background: var(--color-ink);
+  color: var(--color-shell);
 }
 
-/* Small caption above the phone and the email */
-@utility label-caps {
-  display: block;
-  font-size: 0.8rem;
+/* Small spaced caption: eyebrows and field labels */
+@utility eyebrow {
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 
   /* Letter-spacing breaks Arabic letter joining and looks odd in Chinese */
   &:where(:lang(ar), :lang(zh)) {
     letter-spacing: normal;
-    font-size: 0.95rem;
-  }
-
-  @media (width >= 48rem) {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 }
