@@ -1,28 +1,11 @@
 {
   "meta": {
-    "title": "holidaysas.com — 奢华海滨度假胜地 | D@yDok",
-    "description": "与 D@yDok 一起享受尊贵海滨假期。致电 +20 157827400 或发送邮件至 info@holidaysas.com。"
+    "title": "holidaysas.com — 祝您玩得愉快",
+    "description": "与 D@yDok 一起享受海滨假期。致电 +20 157827400 或发送邮件至 info@holidaysas.com。"
   },
-  "badge": "尊享海滨假期 — 即将启幕",
   "callUs": "致电我们",
-  "callUsSubtitle": "预订顾问即时解答您的需求",
-  "emailUs": "发送邮件",
-  "emailSubtitle": "专属定制与商务合作咨询",
-  "whatsApp": "WhatsApp",
-  "whatsAppChat": "WhatsApp 即时咨询",
-  "whatsAppSubtitle": "专属管家随时在线",
+  "emailUs": "给我们发邮件",
   "tagline": "{brand} 祝您玩得愉快",
-  "subheading": "通往顶级海滨胜地、一线海景别墅与高端定制度假体验的专属门户。",
   "languageLabel": "语言",
-  "heroAlt": "海滩上两把条纹躺椅，面朝平静的蓝色大海",
-  "featuresTitle": "为何选择 HolidaysAS？",
-  "features": {
-    "beachTitle": "顶级海滨居所",
-    "beachDesc": "严选高品质海滨度假胜地与全海景奢华别墅。",
-    "vipTitle": "私人定制管家",
-    "vipDesc": "专属行程规划、豪华游艇出海与细致入微的旅居安排。",
-    "supportTitle": "全天候贴心服务",
-    "supportDesc": "专业团队全程陪伴，确保您的每一段旅程尊贵无忧。"
-  },
-  "footerNote": "版权所有。holidaysas.com 由 D@yDok 运营管理。"
+  "heroAlt": "海滩上两把条纹躺椅，面朝平静的蓝色大海"
 }

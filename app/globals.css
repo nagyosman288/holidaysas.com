@@ -20,9 +20,8 @@ html:lang(zh) {
 }
 
 body {
-  background: #020617;
-  color: #f8fafc;
-  min-height: 100vh;
+  background: #bfe5f8;
+  color: var(--color-navy);
 }
 
 /* Soft shadow so white text stays readable on a light sky */

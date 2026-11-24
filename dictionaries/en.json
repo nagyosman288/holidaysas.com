@@ -1,28 +1,11 @@
 {
   "meta": {
-    "title": "holidaysas.com — Luxury Seaside Holidays | D@yDok",
-    "description": "Seaside holidays and unforgettable getaways with D@yDok. Call +20 157827400 or write to info@holidaysas.com."
+    "title": "holidaysas.com — Have a nice time",
+    "description": "Seaside holidays with D@yDok. Call +20 157827400 or write to info@holidaysas.com."
   },
-  "badge": "Exclusive Seaside Holidays — Coming Soon",
-  "callUs": "Call Us",
-  "callUsSubtitle": "Direct assistance from our reservations team",
-  "emailUs": "Email Us",
-  "emailSubtitle": "For general inquiries and bespoke requests",
-  "whatsApp": "WhatsApp",
-  "whatsAppChat": "Chat on WhatsApp",
-  "whatsAppSubtitle": "Concierge available now",
-  "tagline": "Have a nice time with {brand}",
-  "subheading": "Your premier gateway to handpicked seaside retreats, private beach villas, and tailored holiday experiences.",
+  "callUs": "Call us",
+  "emailUs": "Write to us",
+  "tagline": "Have a nice time by {brand}",
   "languageLabel": "Language",
-  "heroAlt": "Two striped deck chairs on the beach facing a calm blue sea",
-  "featuresTitle": "Why Choose HolidaysAS?",
-  "features": {
-    "beachTitle": "Pristine Seaside Stays",
-    "beachDesc": "Handpicked coastal escapes and premium villas with panoramic sea views.",
-    "vipTitle": "Bespoke Concierge",
-    "vipDesc": "Personalized itineraries, boat charters, and curated travel arrangements.",
-    "supportTitle": "24/7 Dedicated Care",
-    "supportDesc": "Our team is always on standby to ensure a flawless and relaxing stay."
-  },
-  "footerNote": "All rights reserved. holidaysas.com managed by D@yDok."
+  "heroAlt": "Two striped deck chairs on the beach facing a calm blue sea"
 }

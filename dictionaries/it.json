@@ -1,28 +1,11 @@
 {
   "meta": {
-    "title": "holidaysas.com — Vacanze esclusive sul mare | D@yDok",
-    "description": "Vacanze al mare ed esperienze indimenticabili con D@yDok. Chiama il +20 157827400 o scrivi a info@holidaysas.com."
+    "title": "holidaysas.com — Buon divertimento",
+    "description": "Vacanze al mare con D@yDok. Chiama il +20 157827400 o scrivi a info@holidaysas.com."
   },
-  "badge": "Vacanze esclusive sul mare — Prossimamente",
   "callUs": "Chiamaci",
-  "callUsSubtitle": "Assistenza diretta dal nostro team prenotazioni",
   "emailUs": "Scrivici",
-  "emailSubtitle": "Per richieste speciali e informazioni",
-  "whatsApp": "WhatsApp",
-  "whatsAppChat": "Chatta su WhatsApp",
-  "whatsAppSubtitle": "Concierge disponibile ora",
   "tagline": "Buon divertimento con {brand}",
-  "subheading": "La tua porta d'accesso a resort esclusivi, ville private sul mare ed esperienze di vacanza su misura.",
   "languageLabel": "Lingua",
-  "heroAlt": "Due sdraio a righe sulla spiaggia davanti a un mare calmo e azzurro",
-  "featuresTitle": "Perché scegliere HolidaysAS?",
-  "features": {
-    "beachTitle": "Soggiorni sul mare",
-    "beachDesc": "Destinazioni costiere selezionate e ville di lusso con vista panoramica sul mare.",
-    "vipTitle": "Concierge su misura",
-    "vipDesc": "Itinerari personalizzati, escursioni private in barca e assistenza dedicata.",
-    "supportTitle": "Assistenza dedicata 24/7",
-    "supportDesc": "Il nostro team è sempre a tua disposizione per un soggiorno senza pensieri."
-  },
-  "footerNote": "Tutti i diritti riservati. holidaysas.com gestito da D@yDok."
+  "heroAlt": "Due sdraio a righe sulla spiaggia davanti a un mare calmo e azzurro"
 }

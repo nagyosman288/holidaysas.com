@@ -11,9 +11,4 @@ export const site = {
     display: "Info@holidaysas.com",
     address: "info@holidaysas.com",
   },
-  whatsApp: {
-    display: "+20 157827400",
-    number: "20157827400",
-    link: "https://wa.me/20157827400?text=Hello%20HolidaysAS",
-  },
 } as const;
