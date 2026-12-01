@@ -279,7 +279,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </header>
 
         {/* Headline (start-aligned, leaves the photo clear) */}
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-10 md:justify-center md:px-10 md:pt-0 md:pb-16">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-16 md:justify-center md:px-10 md:pt-20 md:pb-16">
           <div className="max-w-xl">
             <p className="eyebrow whitespace-nowrap text-ink/70 max-sm:text-[min(0.72rem,2.55vw)] max-sm:tracking-[0.06em]">
               {t.badge}
