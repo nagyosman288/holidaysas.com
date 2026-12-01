@@ -55,7 +55,7 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
               <span className="font-display text-[1.4rem] font-semibold tracking-tight text-ink">
                 Holidays<span className="text-bronze">AS</span>
               </span>
-              <span className="text-[8px] font-medium uppercase tracking-[0.25em] text-ink/40">
+              <span className="text-[6px] font-medium uppercase tracking-[0.3em] text-ink/35">
                 by {site.brand}
               </span>
             </a>

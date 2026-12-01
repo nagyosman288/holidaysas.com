@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { localeInfo, locales, type Locale } from "@/lib/i18n";
+import { FlagIcon } from "@/components/flag-icon";
 
 export function LanguageSwitcher({ current, label }: { current: Locale; label: string }) {
   const pathname = usePathname();
@@ -27,13 +28,15 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
                 title={info.name}
                 aria-label={info.name}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex size-8 items-center justify-center rounded-full text-lg transition-all duration-200 ${
+                className={`relative block overflow-hidden rounded-sm transition-all duration-200 ${
                   active
                     ? "ring-2 ring-bronze ring-offset-1 ring-offset-shell"
-                    : "opacity-50 hover:opacity-100"
+                    : "opacity-45 hover:opacity-100"
                 }`}
               >
-                {info.flag}
+                <span className="block h-[14px] w-[21px]">
+                  <FlagIcon locale={code} />
+                </span>
               </a>
             </li>
           );
