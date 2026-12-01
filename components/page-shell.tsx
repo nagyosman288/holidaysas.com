@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { NavSelect } from "@/components/nav-select";
 import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionaries";
 import { site } from "@/lib/site";
@@ -52,19 +53,34 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
             <span className="font-display text-[1.4rem] font-semibold tracking-tight text-ink">
               Holidays<span className="text-bronze">AS</span>
             </span>
+            <span className="text-[8px] font-medium uppercase tracking-[0.25em] text-ink/40">
+              by {site.brand}
+            </span>
           </a>
 
-          {/* Nav links — hidden on small screens, horizontal scroll on medium */}
+          {/* Mobile nav select */}
+          <div className="flex md:hidden flex-1">
+            <NavSelect
+              items={navLinks.map(({ key, href }) => ({
+                label: t.nav[key],
+                href: href(lang),
+                active: activePage === key,
+              }))}
+            />
+          </div>
+
+          {/* Desktop nav pills */}
           <nav className="hidden md:flex flex-1 items-center gap-1 overflow-x-auto scrollbar-none">
             {navLinks.map(({ key, href }) => (
               <a
                 key={key}
                 href={href(lang)}
-                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
+                className={[
+                  "shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
                   activePage === key
                     ? "bg-ink text-shell"
-                    : "text-ink/60 hover:text-ink hover:bg-ink/8"
-                }`}
+                    : "text-ink/55 hover:text-ink hover:bg-ink/8",
+                ].join(" ")}
               >
                 {t.nav[key]}
               </a>
@@ -84,23 +100,6 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
             </a>
           </div>
         </div>
-
-        {/* Mobile nav — full-width horizontal scroll */}
-        <nav className="flex md:hidden gap-1 overflow-x-auto scrollbar-none px-5 pb-3">
-          {navLinks.map(({ key, href }) => (
-            <a
-              key={key}
-              href={href(lang)}
-              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
-                activePage === key
-                  ? "bg-ink text-shell"
-                  : "text-ink/60 hover:text-ink hover:bg-ink/8"
-              }`}
-            >
-              {t.nav[key]}
-            </a>
-          ))}
-        </nav>
       </header>
 
       {/* ——— PAGE CONTENT ——— */}
