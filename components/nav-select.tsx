@@ -26,7 +26,7 @@ export function NavSelect({ items }: { items: NavItem[] }) {
       >
         <span className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-bronze shrink-0" />
-          <span className="text-ink/40">Select</span>
+          <span className="font-display text-[15px] font-semibold tracking-tight text-ink/70">Select</span>
         </span>
         <svg
           viewBox="0 0 24 24"
