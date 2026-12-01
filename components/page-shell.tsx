@@ -93,7 +93,7 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
           </div>
 
           {/* Mobile nav row — full-width select below main row */}
-          <div className="flex md:hidden pb-2">
+          <div className="flex md:hidden flex-col pb-2 gap-1">
             <NavSelect
               items={navLinks.map(({ key, href }) => ({
                 label: t.nav[key],
@@ -101,6 +101,9 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
                 active: activePage === key,
               }))}
             />
+            <span className="text-center text-[6px] font-medium uppercase tracking-[0.3em] text-ink/35">
+              by {site.brand}
+            </span>
           </div>
         </div>
       </header>
