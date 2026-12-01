@@ -70,7 +70,7 @@ export default async function RentPage({ params }: PageProps<"/[lang]/rent">) {
               src="/images/services/rent.webp"
               alt=""
               aria-hidden="true"
-              className="hidden w-full max-w-lg rounded-2xl shadow-lg md:block md:order-first"
+              className="w-full rounded-2xl shadow-lg md:max-w-lg md:order-first"
             />
           </div>
         </div>
