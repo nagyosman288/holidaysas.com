@@ -13,7 +13,7 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
 
   return (
     <nav aria-label={label}>
-      <ul className="flex items-center gap-0.5 text-[13px] font-medium tracking-wide">
+      <ul className="flex items-center gap-0.5">
         {locales.map((code) => {
           const info = localeInfo[code];
           const active = code === current;
@@ -27,13 +27,13 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
                 title={info.name}
                 aria-label={info.name}
                 aria-current={active ? "page" : undefined}
-                className={`relative block px-2 py-1.5 transition-colors duration-200 after:absolute after:inset-x-2 after:bottom-0.5 after:h-px after:origin-center after:bg-ink after:transition-transform after:duration-300 ${
+                className={`relative flex size-8 items-center justify-center rounded-full text-lg transition-all duration-200 ${
                   active
-                    ? "text-ink after:scale-x-100"
-                    : "text-ink/55 hover:text-ink after:scale-x-0 hover:after:scale-x-100"
+                    ? "ring-2 ring-bronze ring-offset-1 ring-offset-shell"
+                    : "opacity-50 hover:opacity-100"
                 }`}
               >
-                {info.short}
+                {info.flag}
               </a>
             </li>
           );

@@ -21,7 +21,7 @@ export function NavSelect({ items }: { items: NavItem[] }) {
       {/* Trigger */}
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full max-w-[220px] items-center justify-between gap-2 rounded-full border border-ink/15 bg-shell px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-ink/30 hover:bg-ink/5"
+        className="flex w-full items-center justify-between gap-2 rounded-full border border-ink/15 bg-shell px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-ink/30 hover:bg-ink/5"
         aria-expanded={open}
       >
         <span className="flex items-center gap-2">
@@ -45,7 +45,7 @@ export function NavSelect({ items }: { items: NavItem[] }) {
       {/* Dropdown panel */}
       <div
         className={[
-          "absolute left-0 top-[calc(100%+6px)] z-50 min-w-[180px] rounded-2xl border border-ink/10 bg-shell shadow-xl ring-1 ring-ink/5 overflow-hidden",
+          "absolute left-0 right-0 top-[calc(100%+6px)] z-50 rounded-2xl border border-ink/10 bg-shell shadow-xl ring-1 ring-ink/5 overflow-hidden",
           "transition-all duration-200 ease-out",
           open
             ? "opacity-100 translate-y-0 pointer-events-auto"

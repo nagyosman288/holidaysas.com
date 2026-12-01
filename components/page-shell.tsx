@@ -47,19 +47,53 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
     <div className="min-h-screen bg-shell text-ink overflow-x-hidden">
       {/* ——— HEADER ——— */}
       <header className="sticky top-0 z-50 border-b border-ink/8 bg-shell/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center gap-4 px-5 py-3 md:px-10">
-          {/* Logo */}
-          <a href={`/${lang}`} dir="ltr" className="flex flex-col leading-none shrink-0">
-            <span className="font-display text-[1.4rem] font-semibold tracking-tight text-ink">
-              Holidays<span className="text-bronze">AS</span>
-            </span>
-            <span className="text-[8px] font-medium uppercase tracking-[0.25em] text-ink/40">
-              by {site.brand}
-            </span>
-          </a>
+        <div className="mx-auto max-w-7xl px-5 md:px-10">
+          {/* Main row */}
+          <div className="flex items-center gap-4 py-3">
+            {/* Logo */}
+            <a href={`/${lang}`} dir="ltr" className="flex flex-col leading-none shrink-0">
+              <span className="font-display text-[1.4rem] font-semibold tracking-tight text-ink">
+                Holidays<span className="text-bronze">AS</span>
+              </span>
+              <span className="text-[8px] font-medium uppercase tracking-[0.25em] text-ink/40">
+                by {site.brand}
+              </span>
+            </a>
 
-          {/* Mobile nav select */}
-          <div className="flex md:hidden flex-1">
+            {/* Desktop nav pills */}
+            <nav className="hidden md:flex flex-1 items-center gap-1 overflow-x-auto scrollbar-none">
+              {navLinks.map(({ key, href }) => (
+                <a
+                  key={key}
+                  href={href(lang)}
+                  className={[
+                    "shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+                    activePage === key
+                      ? "bg-ink text-shell"
+                      : "text-ink/55 hover:text-ink hover:bg-ink/8",
+                  ].join(" ")}
+                >
+                  {t.nav[key]}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-3 ms-auto">
+              <LanguageSwitcher current={lang} label={t.languageLabel} />
+              <a
+                href={site.whatsApp.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:grid size-9 place-items-center rounded-full bg-[#25D366] text-white transition-colors hover:bg-[#1EBE5B]"
+                aria-label="WhatsApp"
+              >
+                {chatIcon}
+              </a>
+            </div>
+          </div>
+
+          {/* Mobile nav row — full-width select below main row */}
+          <div className="flex md:hidden pb-2">
             <NavSelect
               items={navLinks.map(({ key, href }) => ({
                 label: t.nav[key],
@@ -67,37 +101,6 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
                 active: activePage === key,
               }))}
             />
-          </div>
-
-          {/* Desktop nav pills */}
-          <nav className="hidden md:flex flex-1 items-center gap-1 overflow-x-auto scrollbar-none">
-            {navLinks.map(({ key, href }) => (
-              <a
-                key={key}
-                href={href(lang)}
-                className={[
-                  "shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
-                  activePage === key
-                    ? "bg-ink text-shell"
-                    : "text-ink/55 hover:text-ink hover:bg-ink/8",
-                ].join(" ")}
-              >
-                {t.nav[key]}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3 ms-auto">
-            <LanguageSwitcher current={lang} label={t.languageLabel} />
-            <a
-              href={site.whatsApp.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:grid size-9 place-items-center rounded-full bg-[#25D366] text-white transition-colors hover:bg-[#1EBE5B]"
-              aria-label="WhatsApp"
-            >
-              {chatIcon}
-            </a>
           </div>
         </div>
       </header>
