@@ -101,7 +101,7 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
                 active: activePage === key,
               }))}
             />
-            <span className="text-center text-[6px] font-medium uppercase tracking-[0.3em] text-ink/35">
+            <span className="text-left text-[6px] font-medium uppercase tracking-[0.3em] text-ink/35 pl-4">
               by {site.brand}
             </span>
           </div>
