@@ -19,5 +19,140 @@
     "guestsPlaceholder": "Family (3-5 Guests)",
     "submit": "Inquire & Book Instantly"
   },
-  "footerRights": "All rights reserved. holidaysas.com managed by D@yDok."
+  "footerRights": "All rights reserved. holidaysas.com managed by D@yDok.",
+  "nav": {
+    "home": "Home",
+    "kiteSchool": "Kite School",
+    "studios": "Studios",
+    "transport": "Transport",
+    "kiteSafari": "Kite Safari",
+    "rent": "Rent"
+  },
+  "cta": {
+    "bookWhatsApp": "Book on WhatsApp",
+    "callUs": "Call Us",
+    "inquire": "Inquire Now"
+  },
+  "pages": {
+    "kiteSchool": {
+      "metaTitle": "El Gouna Kite School — Lessons & Rentals | HolidaysAS",
+      "metaDesc": "Professional kite lessons in El Gouna from 50 € / hr. All levels welcome. Gear rental included. Book your session today.",
+      "badge": "El Gouna Kite School",
+      "title": "Learn to Kite in\nEl Gouna",
+      "subtitle": "Professional coaching for beginners to advanced riders on the Red Sea's finest flat water.",
+      "lessonHeading": "Lessons & Courses",
+      "price": "50 €",
+      "priceUnit": "per hour",
+      "lessonDetails": "All levels • Equipment included • Certified instructors",
+      "courses": [
+        { "name": "Intro Lesson", "duration": "1 hour", "price": "50 €", "note": "Theory, safety & first flight" },
+        { "name": "Beginner Course", "duration": "6 hours", "price": "280 €", "note": "Full kite control & body drag" },
+        { "name": "Water Start Course", "duration": "10 hours", "price": "450 €", "note": "Board riding from scratch" },
+        { "name": "Advanced Session", "duration": "1 hour", "price": "50 €", "note": "Jumps, transitions & tricks" }
+      ],
+      "rentHeading": "El Gouna — Gear Rental Prices",
+      "rentals": [
+        { "item": "Kite (12m / 14m)", "price": "30 € / hr" },
+        { "item": "Kite + Board combo", "price": "40 € / hr" },
+        { "item": "Full Set (kite, board, bar, harness, wetsuit)", "price": "55 € / hr" },
+        { "item": "Half-Day Rental (4 hrs)", "price": "120 €" },
+        { "item": "Full-Day Rental (8 hrs)", "price": "200 €" }
+      ],
+      "rentNote": "* Prices are per session. Volume discounts available. All rental gear is brand new season stock.",
+      "locationHeading": "Location",
+      "location": "El Gouna Beach, Red Sea, Egypt",
+      "includes": ["Certified IKO instructors", "All safety equipment", "Theory & beach briefing", "Photos & video of your session"]
+    },
+    "studios": {
+      "metaTitle": "El Gouna Studios — Comfortable Seaside Stays | HolidaysAS",
+      "metaDesc": "Fully furnished studios steps from the Red Sea in El Gouna. Book short or long stays through HolidaysAS.",
+      "badge": "El Gouna Studios",
+      "title": "Your Home\nby the Sea",
+      "subtitle": "Bright, fully equipped studios in El Gouna — perfectly located for kitesurfers, divers, and beach lovers.",
+      "featuresHeading": "What's Included",
+      "features": [
+        "Air conditioning & Wi-Fi",
+        "Fully equipped kitchenette",
+        "Daily housekeeping",
+        "Pool access",
+        "2 min walk to the beach",
+        "Private balcony or terrace"
+      ],
+      "staysHeading": "Stay Options",
+      "stays": [
+        { "type": "Weekend Escape", "nights": "2–3 nights", "note": "Perfect for a quick Red Sea break" },
+        { "type": "Week Stay", "nights": "7 nights", "note": "Best value — 10% discount" },
+        { "type": "Monthly Rental", "nights": "30 nights", "note": "Ideal for kite season regulars" }
+      ],
+      "note": "Rates vary by season. Contact us on WhatsApp for current pricing and availability."
+    },
+    "transport": {
+      "metaTitle": "El Gouna Transport Services | HolidaysAS",
+      "metaDesc": "Private transfers, airport pickups, and local transport in El Gouna and the Red Sea region.",
+      "badge": "Transport Services",
+      "title": "Get Around\nEl Gouna",
+      "subtitle": "Reliable, comfortable private transfers — from Hurghada Airport to El Gouna and everywhere in between.",
+      "servicesHeading": "Our Services",
+      "services": [
+        { "name": "Airport Transfer", "detail": "Hurghada Airport ↔ El Gouna", "icon": "plane" },
+        { "name": "Hotel Shuttle", "detail": "Any hotel or resort in El Gouna", "icon": "hotel" },
+        { "name": "Kite Spot Transfer", "detail": "Beach, Lagoon & launch sites", "icon": "wind" },
+        { "name": "City Day Trip", "detail": "Luxor, Cairo, Siwa & more", "icon": "map" },
+        { "name": "Night Out Transfer", "detail": "Safe return from restaurants & bars", "icon": "moon" }
+      ],
+      "fleetHeading": "Fleet",
+      "fleet": [
+        { "vehicle": "Sedan (up to 4 pax)", "note": "Air-conditioned, Wi-Fi" },
+        { "vehicle": "Minivan (up to 8 pax)", "note": "Great for groups & kite gear" },
+        { "vehicle": "Minibus (up to 14 pax)", "note": "School & resort transfers" }
+      ],
+      "note": "All drivers are licensed and speak English. 24/7 availability. Book at least 2 hours in advance."
+    },
+    "kiteSafari": {
+      "metaTitle": "El Gouna Kite Safari — Discover Hidden Spots | HolidaysAS",
+      "metaDesc": "Full-day kite safaris in El Gouna and the Red Sea. Discover secret flat-water lagoons and world-class kite spots.",
+      "badge": "Kite Safari",
+      "title": "Chase the Wind\nAcross the Red Sea",
+      "subtitle": "Multi-spot kite adventures along Egypt's most breathtaking coastline — suitable for all riding levels.",
+      "tripsHeading": "Safari Options",
+      "trips": [
+        { "name": "Half-Day Safari", "duration": "4 hours", "spots": 2, "note": "2 lagoons, light lunch included" },
+        { "name": "Full-Day Safari", "duration": "8 hours", "spots": 3, "note": "3 spots, BBQ lunch & sunset session" },
+        { "name": "Kite & Dive Combo", "duration": "Full day", "spots": 2, "note": "Morning dive + afternoon kite session" },
+        { "name": "Multi-Day Expedition", "duration": "2–5 days", "spots": 5, "note": "Camp under the stars, ultimate adventure" }
+      ],
+      "includes": [
+        "Transport to and from all spots",
+        "Local guide & safety boat",
+        "Meals & refreshments",
+        "Gear available for rent"
+      ],
+      "spotsHeading": "Key Spots",
+      "spots": ["El Gouna Lagoon", "Abu Soma", "Safaga Bay", "Soma Bay", "El Mina Beach"]
+    },
+    "rent": {
+      "metaTitle": "Rent Cars, Scooters & Motorbikes in El Gouna | HolidaysAS",
+      "metaDesc": "Affordable car, scooter, and motorbike rentals in El Gouna. Explore the Red Sea at your own pace.",
+      "badge": "Rent in El Gouna",
+      "title": "Explore El Gouna\nYour Way",
+      "subtitle": "Convenient, affordable rentals so you can discover El Gouna and the Red Sea coast on your own schedule.",
+      "carsHeading": "Cars",
+      "cars": [
+        { "model": "Economy (e.g. Kia Picanto)", "price": "25 € / day" },
+        { "model": "Compact SUV (e.g. Dacia Duster)", "price": "40 € / day" },
+        { "model": "Automatic Sedan (e.g. Toyota Corolla)", "price": "35 € / day" }
+      ],
+      "scootersHeading": "Scooters",
+      "scooters": [
+        { "model": "50cc Scooter", "price": "10 € / day" },
+        { "model": "125cc Scooter", "price": "15 € / day" }
+      ],
+      "motorbikesHeading": "Motorbikes",
+      "motorbikes": [
+        { "model": "150cc Motorbike", "price": "20 € / day" },
+        { "model": "250cc Motorbike", "price": "30 € / day" }
+      ],
+      "note": "* Prices include helmet & basic insurance. Valid driving licence required. Free delivery to your hotel in El Gouna."
+    }
+  }
 }

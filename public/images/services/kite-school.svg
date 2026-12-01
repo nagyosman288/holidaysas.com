@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="ks-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a5f9e"/>
+      <stop offset="100%" stop-color="#93d2ee"/>
+    </linearGradient>
+    <linearGradient id="ks-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d6eae"/>
+      <stop offset="100%" stop-color="#56c0e0"/>
+    </linearGradient>
+    <linearGradient id="ks-board" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2d3748"/>
+      <stop offset="100%" stop-color="#4a5568"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1200" height="600" fill="url(#ks-sky)"/>
+  <!-- Sea -->
+  <rect y="390" width="1200" height="210" fill="url(#ks-sea)"/>
+  <!-- Horizon glow -->
+  <rect y="384" width="1200" height="12" fill="#a5e3f8" opacity="0.6"/>
+
+  <!-- Sun -->
+  <circle cx="1060" cy="105" r="58" fill="#fde68a" opacity="0.95"/>
+  <circle cx="1060" cy="105" r="80" fill="#fde68a" opacity="0.18"/>
+
+  <!-- Clouds -->
+  <ellipse cx="230" cy="85" rx="92" ry="28" fill="white" opacity="0.65"/>
+  <ellipse cx="300" cy="68" rx="66" ry="24" fill="white" opacity="0.65"/>
+  <ellipse cx="158" cy="80" rx="52" ry="20" fill="white" opacity="0.55"/>
+  <ellipse cx="680" cy="115" rx="74" ry="22" fill="white" opacity="0.4"/>
+  <ellipse cx="748" cy="102" rx="52" ry="18" fill="white" opacity="0.4"/>
+
+  <!-- ═══ KITE 1 — large red/white, centre-right ═══ -->
+  <polygon points="690,72  775,215  690,278  605,215" fill="#e53e3e"/>
+  <polygon points="690,72  775,215  690,278"           fill="#c53030"/>
+  <line x1="690" y1="72"  x2="690" y2="278" stroke="white" stroke-width="2.5" opacity="0.5"/>
+  <line x1="605" y1="215" x2="775" y2="215" stroke="white" stroke-width="2.5" opacity="0.5"/>
+  <circle cx="690" cy="215" r="7" fill="white" opacity="0.7"/>
+  <!-- tail -->
+  <path d="M690 278 Q 668 316 676 352 Q 684 388 666 418" fill="none" stroke="#e53e3e" stroke-width="3" stroke-dasharray="10 5"/>
+  <!-- kite lines to water -->
+  <line x1="605" y1="215" x2="535" y2="390" stroke="white" stroke-width="1.5" opacity="0.45"/>
+  <line x1="775" y1="215" x2="635" y2="390" stroke="white" stroke-width="1.5" opacity="0.45"/>
+
+  <!-- ═══ KITE 2 — medium orange, left ═══ -->
+  <polygon points="355,138  418,242  355,282  292,242" fill="#ed8936"/>
+  <polygon points="355,138  418,242  355,282"           fill="#c05621"/>
+  <line x1="355" y1="138" x2="355" y2="282" stroke="white" stroke-width="2" opacity="0.5"/>
+  <line x1="292" y1="242" x2="418" y2="242" stroke="white" stroke-width="2" opacity="0.5"/>
+  <path d="M355 282 Q 340 310 348 336 Q 356 362 342 382" fill="none" stroke="#ed8936" stroke-width="2.5" stroke-dasharray="8 4"/>
+  <!-- kite lines -->
+  <line x1="292" y1="242" x2="305" y2="390" stroke="white" stroke-width="1.2" opacity="0.4"/>
+  <line x1="418" y1="242" x2="385" y2="390" stroke="white" stroke-width="1.2" opacity="0.4"/>
+
+  <!-- ═══ KITE 3 — small teal, far right ═══ -->
+  <polygon points="935,172  978,250  935,282  892,250" fill="#38b2ac"/>
+  <polygon points="935,172  978,250  935,282"           fill="#2c7a7b"/>
+  <line x1="935" y1="172" x2="935" y2="282" stroke="white" stroke-width="1.5" opacity="0.5"/>
+  <line x1="892" y1="250" x2="978" y2="250" stroke="white" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- ═══ KITE 4 — tiny yellow, upper left ═══ -->
+  <polygon points="168,88  194,148  168,172  142,148" fill="#f6e05e"/>
+  <polygon points="168,88  194,148  168,172"           fill="#d69e2e"/>
+  <line x1="168" y1="88"  x2="168" y2="172" stroke="white" stroke-width="1.5" opacity="0.5"/>
+  <line x1="142" y1="148" x2="194" y2="148" stroke="white" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- ═══ Kite boards on water ═══ -->
+  <!-- Board 1 -->
+  <ellipse cx="585" cy="400" rx="52" ry="9" fill="url(#ks-board)" opacity="0.9"/>
+  <ellipse cx="585" cy="398" rx="49" ry="7" fill="#2d3748"/>
+  <polygon points="593,402 601,418 574,418 582,402" fill="#1a202c" opacity="0.5"/>
+  <!-- wake -->
+  <path d="M533 403 Q 560 397 585 402 Q 610 407 638 402" fill="none" stroke="white" stroke-width="2" opacity="0.4"/>
+
+  <!-- Board 2 -->
+  <ellipse cx="345" cy="398" rx="40" ry="7.5" fill="url(#ks-board)" opacity="0.8"/>
+  <ellipse cx="345" cy="396" rx="37" ry="5.5" fill="#2d3748"/>
+  <path d="M305 401 Q 325 395 345 399 Q 365 403 385 399" fill="none" stroke="white" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Water sparkle lines -->
+  <line x1="140" y1="430" x2="210" y2="430" stroke="white" stroke-width="2" opacity="0.2" stroke-linecap="round"/>
+  <line x1="750" y1="418" x2="830" y2="418" stroke="white" stroke-width="2.5" opacity="0.25" stroke-linecap="round"/>
+  <line x1="950" y1="440" x2="1010" y2="440" stroke="white" stroke-width="1.5" opacity="0.18" stroke-linecap="round"/>
+  <path d="M0 391 Q 300 384 600 392 Q 900 400 1200 391" fill="none" stroke="white" stroke-width="1" opacity="0.35"/>
+</svg>

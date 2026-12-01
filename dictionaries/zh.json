@@ -1,23 +1,158 @@
 {
   "meta": {
-    "title": "HolidaysAS — 奢华海滨度假与私人定制之旅 | D@yDok",
-    "description": "与 D@yDok 一起探索精选海滨度假胜地、一线海景别墅与专属游艇出海。立即通过 WhatsApp 预订或致电 +20 157827400。"
+    "title": "HolidaysAS — 豪华海滨度假与定制旅行 | D@yDok",
+    "description": "体验精选海滨别墅与定制假期，D@yDok为您服务。通过WhatsApp预订或致电 +20 157827400。"
   },
-  "badge": "尊享海滨度假与私人定制之旅",
-  "heroTitle": "在最美海岸线上尽享无与伦比的优雅与惬意",
-  "heroSubtitle": "您的服务预订门户",
-  "ctaWhatsApp": "WhatsApp 即时沟通与预订",
-  "ctaCall": "立即致电咨询",
+  "badge": "Luxury @Seaside Holidays & Bespoke Escapes",
+  "heroTitle": "世界最美海岸线上无与伦比的舒适与优雅",
+  "heroSubtitle": "您的一站式服务预订平台",
+  "ctaWhatsApp": "通过WhatsApp聊天预订",
+  "ctaCall": "直接致电我们",
   "languageLabel": "语言",
-  "heroAlt": "白色沙滩上面朝清澈碧蓝大海的休闲躺椅",
+  "heroAlt": "白色沙滩上躺椅与碧蓝海水的完美画面",
   "filter": {
     "destination": "目的地",
-    "destinationPlaceholder": "红海与艾尔古纳 (El Gouna)",
+    "destinationPlaceholder": "红海与艾尔古纳",
     "stayType": "住宿类型",
-    "stayTypePlaceholder": "一线海景独栋带泳池别墅",
-    "guests": "入住人数",
-    "guestsPlaceholder": "家庭出行 (3-5 人)",
-    "submit": "即时咨询与预订"
+    "stayTypePlaceholder": "私人泳池别墅",
+    "guests": "宾客",
+    "guestsPlaceholder": "家庭（3-5人）",
+    "submit": "立即咨询预订"
   },
-  "footerRights": "版权所有。holidaysas.com 由 D@yDok 运营管理。"
+  "footerRights": "版权所有。holidaysas.com 由 D@yDok 管理。",
+  "nav": {
+    "home": "首页",
+    "kiteSchool": "风筝学校",
+    "studios": "公寓",
+    "transport": "交通服务",
+    "kiteSafari": "风筝探险",
+    "rent": "租赁"
+  },
+  "cta": {
+    "bookWhatsApp": "WhatsApp预订",
+    "callUs": "致电我们",
+    "inquire": "立即咨询"
+  },
+  "pages": {
+    "kiteSchool": {
+      "metaTitle": "艾尔古纳风筝学校 — 课程与租赁 | HolidaysAS",
+      "metaDesc": "艾尔古纳专业风筝冲浪课程，每小时50欧元起。适合所有水平。装备已包含。",
+      "badge": "艾尔古纳风筝学校",
+      "title": "在艾尔古纳\n学习风筝冲浪",
+      "subtitle": "在红海平坦水面上，为初学者到高级冲浪者提供专业指导。",
+      "lessonHeading": "课程与培训",
+      "price": "50 €",
+      "priceUnit": "每小时",
+      "lessonDetails": "所有级别 · 装备已包含 · 认证教练",
+      "courses": [
+        { "name": "入门课程", "duration": "1小时", "price": "50 €", "note": "理论、安全与首次飞行" },
+        { "name": "初学者课程", "duration": "6小时", "price": "280 €", "note": "风筝控制与体拖" },
+        { "name": "水上启动课程", "duration": "10小时", "price": "450 €", "note": "从零开始板上骑行" },
+        { "name": "进阶课程", "duration": "1小时", "price": "50 €", "note": "跳跃、转向与技巧" }
+      ],
+      "rentHeading": "艾尔古纳 — 装备租赁价格",
+      "rentals": [
+        { "item": "风筝（12m / 14m）", "price": "30 € / 小时" },
+        { "item": "风筝 + 冲浪板套装", "price": "40 € / 小时" },
+        { "item": "全套装备（风筝、板、横杆、安全带、潜水服）", "price": "55 € / 小时" },
+        { "item": "半天租赁（4小时）", "price": "120 €" },
+        { "item": "全天租赁（8小时）", "price": "200 €" }
+      ],
+      "rentNote": "* 价格按次计算。批量预订可享折扣。所有租赁装备均为本季新品。",
+      "locationHeading": "位置",
+      "location": "艾尔古纳海滩，红海，埃及",
+      "includes": ["IKO认证教练", "全套安全装备", "理论讲解与海滩简报", "课程照片与视频"]
+    },
+    "studios": {
+      "metaTitle": "艾尔古纳公寓 — 海滨度假住宿 | HolidaysAS",
+      "metaDesc": "艾尔古纳红海边全装修公寓。提供短期和长期入住，通过HolidaysAS预订。",
+      "badge": "艾尔古纳公寓",
+      "title": "您在海边\n的家",
+      "subtitle": "艾尔古纳明亮、全套设施公寓——为风筝冲浪者、潜水员和海滩爱好者量身打造。",
+      "featuresHeading": "包含内容",
+      "features": [
+        "空调与Wi-Fi",
+        "全套厨房设施",
+        "每日保洁",
+        "泳池使用权",
+        "步行2分钟至海滩",
+        "私人阳台或露台"
+      ],
+      "staysHeading": "入住选项",
+      "stays": [
+        { "type": "周末度假", "nights": "2–3晚", "note": "快速红海之旅的理想选择" },
+        { "type": "一周入住", "nights": "7晚", "note": "最优惠——九折优惠" },
+        { "type": "月租", "nights": "30晚", "note": "风筝季常客首选" }
+      ],
+      "note": "价格因季节而异。通过WhatsApp联系我们获取最新价格和空房信息。"
+    },
+    "transport": {
+      "metaTitle": "艾尔古纳交通服务 | HolidaysAS",
+      "metaDesc": "艾尔古纳及红海地区私人接送、机场接机和本地交通服务。",
+      "badge": "交通服务",
+      "title": "畅行\n艾尔古纳",
+      "subtitle": "可靠舒适的私人接送——从胡尔加达机场到艾尔古纳及周边各处。",
+      "servicesHeading": "我们的服务",
+      "services": [
+        { "name": "机场接送", "detail": "胡尔加达机场 ↔ 艾尔古纳", "icon": "plane" },
+        { "name": "酒店班车", "detail": "艾尔古纳任意酒店或度假村", "icon": "hotel" },
+        { "name": "风筝点接送", "detail": "海滩、泻湖和起飞点", "icon": "wind" },
+        { "name": "城市一日游", "detail": "卢克索、开罗、锡瓦等", "icon": "map" },
+        { "name": "夜间接送", "detail": "餐厅与酒吧安全返程", "icon": "moon" }
+      ],
+      "fleetHeading": "车队",
+      "fleet": [
+        { "vehicle": "轿车（最多4人）", "note": "空调、Wi-Fi" },
+        { "vehicle": "小型面包车（最多8人）", "note": "适合团队和风筝装备" },
+        { "vehicle": "小巴（最多14人）", "note": "学校与度假村接送" }
+      ],
+      "note": "所有司机均持有执照且会说英语。全天候24小时服务。请至少提前2小时预订。"
+    },
+    "kiteSafari": {
+      "metaTitle": "艾尔古纳风筝探险 — 发现隐秘景点 | HolidaysAS",
+      "metaDesc": "艾尔古纳和红海全日风筝探险。发现秘密平水泻湖和世界级风筝点。",
+      "badge": "风筝探险",
+      "title": "追风逐浪\n横越红海",
+      "subtitle": "沿埃及最壮观海岸线的多点风筝冒险——适合所有骑行水平。",
+      "tripsHeading": "探险选项",
+      "trips": [
+        { "name": "半日探险", "duration": "4小时", "spots": 2, "note": "2个泻湖，含简餐" },
+        { "name": "全日探险", "duration": "8小时", "spots": 3, "note": "3个景点，烧烤午餐与日落课程" },
+        { "name": "风筝潜水组合", "duration": "全天", "spots": 2, "note": "上午潜水 + 下午风筝冲浪" },
+        { "name": "多日探险", "duration": "2–5天", "spots": 5, "note": "星空下露营，终极冒险体验" }
+      ],
+      "includes": [
+        "往返所有景点的交通",
+        "本地向导与安全艇",
+        "餐饮服务",
+        "装备可租赁"
+      ],
+      "spotsHeading": "主要景点",
+      "spots": ["艾尔古纳泻湖", "阿布索马", "萨法加湾", "索马湾", "米纳海滩"]
+    },
+    "rent": {
+      "metaTitle": "艾尔古纳汽车、摩托车和踏板车租赁 | HolidaysAS",
+      "metaDesc": "艾尔古纳经济实惠的汽车、踏板车和摩托车租赁。按自己的节奏探索红海。",
+      "badge": "艾尔古纳租赁",
+      "title": "以您的方式\n探索艾尔古纳",
+      "subtitle": "便捷实惠的租赁服务，让您按自己的日程探索艾尔古纳和红海海岸。",
+      "carsHeading": "汽车",
+      "cars": [
+        { "model": "经济型（如 Kia Picanto）", "price": "25 € / 天" },
+        { "model": "紧凑型SUV（如 Dacia Duster）", "price": "40 € / 天" },
+        { "model": "自动档轿车（如 Toyota Corolla）", "price": "35 € / 天" }
+      ],
+      "scootersHeading": "踏板车",
+      "scooters": [
+        { "model": "50cc踏板车", "price": "10 € / 天" },
+        { "model": "125cc踏板车", "price": "15 € / 天" }
+      ],
+      "motorbikesHeading": "摩托车",
+      "motorbikes": [
+        { "model": "150cc摩托车", "price": "20 € / 天" },
+        { "model": "250cc摩托车", "price": "30 € / 天" }
+      ],
+      "note": "* 价格含头盔和基本保险。需有效驾驶执照。艾尔古纳酒店内免费送达。"
+    }
+  }
 }

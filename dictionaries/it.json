@@ -1,23 +1,158 @@
 {
   "meta": {
-    "title": "HolidaysAS — Vacanze esclusive sul mare e soggiorni su misura | D@yDok",
-    "description": "Scopri ville esclusive sul mare, resort a 5 stelle e vacanze indimenticabili con D@yDok. Prenota su WhatsApp o chiama il +20 157827400."
+    "title": "HolidaysAS — Vacanze di Lusso al Mare & Esperienze su Misura | D@yDok",
+    "description": "Ritiri balneari selezionati, ville private e vacanze su misura con D@yDok. Prenota su WhatsApp o chiama il +20 157827400."
   },
-  "badge": "Vacanze esclusive sul mare ed esperienze di lusso",
-  "heroTitle": "Un mondo di comfort ed eleganza sulle coste più belle",
-  "heroSubtitle": "Il tuo portale di prenotazione per i Servizi",
-  "ctaWhatsApp": "Contatta e prenota su WhatsApp",
-  "ctaCall": "Chiamaci subito",
+  "badge": "Luxury @Seaside Holidays & Bespoke Escapes",
+  "heroTitle": "Comfort ed Eleganza Senza Pari sulle Migliori Coste del Mondo",
+  "heroSubtitle": "Il tuo portale di prenotazione per tutti i servizi",
+  "ctaWhatsApp": "Chatta e Prenota su WhatsApp",
+  "ctaCall": "Chiamaci Direttamente",
   "languageLabel": "Lingua",
-  "heroAlt": "Spiaggia idilliaca con acqua turchese e lettini prendisole",
+  "heroAlt": "Mare turchese idilliaco con sdraio su sabbia bianca",
   "filter": {
     "destination": "Destinazione",
     "destinationPlaceholder": "Mar Rosso & El Gouna",
-    "stayType": "Tipo di soggiorno",
-    "stayTypePlaceholder": "Villa privata fronte mare con piscina",
+    "stayType": "Tipo di Soggiorno",
+    "stayTypePlaceholder": "Villa con Piscina Privata",
     "guests": "Ospiti",
-    "guestsPlaceholder": "Famiglia (3-5 ospiti)",
-    "submit": "Richiedi e prenota subito"
+    "guestsPlaceholder": "Famiglia (3-5 Persone)",
+    "submit": "Richiedi e Prenota Subito"
   },
-  "footerRights": "Tutti i diritti riservati. holidaysas.com gestito da D@yDok."
+  "footerRights": "Tutti i diritti riservati. holidaysas.com gestito da D@yDok.",
+  "nav": {
+    "home": "Home",
+    "kiteSchool": "Scuola Kite",
+    "studios": "Appartamenti",
+    "transport": "Trasporti",
+    "kiteSafari": "Kite Safari",
+    "rent": "Noleggio"
+  },
+  "cta": {
+    "bookWhatsApp": "Prenota su WhatsApp",
+    "callUs": "Chiamaci",
+    "inquire": "Richiedi Info"
+  },
+  "pages": {
+    "kiteSchool": {
+      "metaTitle": "El Gouna Scuola Kite — Lezioni & Noleggio | HolidaysAS",
+      "metaDesc": "Lezioni di kitesurf professionali a El Gouna da 50 € / ora. Tutti i livelli. Attrezzatura inclusa.",
+      "badge": "Scuola Kite El Gouna",
+      "title": "Impara il Kite\na El Gouna",
+      "subtitle": "Coaching professionale per principianti e avanzati nelle acque piatte del Mar Rosso.",
+      "lessonHeading": "Lezioni & Corsi",
+      "price": "50 €",
+      "priceUnit": "all'ora",
+      "lessonDetails": "Tutti i livelli • Attrezzatura inclusa • Istruttori certificati",
+      "courses": [
+        { "name": "Lezione Intro", "duration": "1 ora", "price": "50 €", "note": "Teoria, sicurezza & primo volo" },
+        { "name": "Corso Principianti", "duration": "6 ore", "price": "280 €", "note": "Controllo aquilone & body drag" },
+        { "name": "Corso Water Start", "duration": "10 ore", "price": "450 €", "note": "Surf con tavola da zero" },
+        { "name": "Sessione Avanzata", "duration": "1 ora", "price": "50 €", "note": "Salti, transizioni & trick" }
+      ],
+      "rentHeading": "El Gouna — Prezzi Noleggio Attrezzatura",
+      "rentals": [
+        { "item": "Aquilone (12m / 14m)", "price": "30 € / ora" },
+        { "item": "Aquilone + Tavola", "price": "40 € / ora" },
+        { "item": "Set Completo (aquilone, tavola, barra, trapezio, muta)", "price": "55 € / ora" },
+        { "item": "Noleggio Mezza Giornata (4 ore)", "price": "120 €" },
+        { "item": "Noleggio Giornata Intera (8 ore)", "price": "200 €" }
+      ],
+      "rentNote": "* Prezzi per sessione. Sconti volume disponibili. Attrezzatura nuova di stagione.",
+      "locationHeading": "Dove Siamo",
+      "location": "Spiaggia di El Gouna, Mar Rosso, Egitto",
+      "includes": ["Istruttori IKO certificati", "Tutta l'attrezzatura di sicurezza", "Briefing teorico in spiaggia", "Foto & video della tua sessione"]
+    },
+    "studios": {
+      "metaTitle": "Appartamenti El Gouna — Soggiorni Balneari | HolidaysAS",
+      "metaDesc": "Appartamenti arredati a due passi dal Mar Rosso a El Gouna. Brevi o lunghi soggiorni disponibili.",
+      "badge": "Appartamenti El Gouna",
+      "title": "La Tua Casa\nSul Mare",
+      "subtitle": "Luminosi appartamenti completamente attrezzati a El Gouna, ideali per kitesurfer, sub e amanti della spiaggia.",
+      "featuresHeading": "Cosa È Incluso",
+      "features": [
+        "Aria condizionata & Wi-Fi",
+        "Cucina attrezzata",
+        "Pulizie giornaliere",
+        "Accesso piscina",
+        "2 min a piedi dalla spiaggia",
+        "Balcone o terrazza privata"
+      ],
+      "staysHeading": "Opzioni di Soggiorno",
+      "stays": [
+        { "type": "Weekend", "nights": "2–3 notti", "note": "Perfetto per una fuga al Mar Rosso" },
+        { "type": "Settimana", "nights": "7 notti", "note": "Miglior rapporto qualità/prezzo — sconto 10%" },
+        { "type": "Mensile", "nights": "30 notti", "note": "Ideale per chi kita tutta la stagione" }
+      ],
+      "note": "Le tariffe variano per stagione. Contattaci su WhatsApp per prezzi e disponibilità aggiornati."
+    },
+    "transport": {
+      "metaTitle": "Trasporti El Gouna | HolidaysAS",
+      "metaDesc": "Trasferimenti privati, navette aeroportuali e trasporto locale a El Gouna e nella regione del Mar Rosso.",
+      "badge": "Servizi di Trasporto",
+      "title": "Muoviti\na El Gouna",
+      "subtitle": "Trasferimenti privati affidabili — dall'Aeroporto di Hurghada a El Gouna e ovunque nel territorio.",
+      "servicesHeading": "I Nostri Servizi",
+      "services": [
+        { "name": "Trasferimento Aeroporto", "detail": "Aeroporto Hurghada ↔ El Gouna", "icon": "plane" },
+        { "name": "Navetta Hotel", "detail": "Qualsiasi hotel o resort a El Gouna", "icon": "hotel" },
+        { "name": "Transfer Kite Spot", "detail": "Spiaggia, laguna e punti di lancio", "icon": "wind" },
+        { "name": "Gita in Città", "detail": "Luxor, Cairo, Siwa e altro", "icon": "map" },
+        { "name": "Transfer Notturno", "detail": "Rientro sicuro da ristoranti & bar", "icon": "moon" }
+      ],
+      "fleetHeading": "Flotta",
+      "fleet": [
+        { "vehicle": "Berlina (fino a 4 pax)", "note": "Aria condizionata, Wi-Fi" },
+        { "vehicle": "Minivan (fino a 8 pax)", "note": "Ottimo per gruppi e attrezzatura kite" },
+        { "vehicle": "Minibus (fino a 14 pax)", "note": "Transfer scuole & resort" }
+      ],
+      "note": "Tutti gli autisti sono autorizzati e parlano inglese. Disponibili 24/7. Prenota con almeno 2 ore di anticipo."
+    },
+    "kiteSafari": {
+      "metaTitle": "El Gouna Kite Safari — Scopri Spot Nascosti | HolidaysAS",
+      "metaDesc": "Safari kite giornalieri a El Gouna e nel Mar Rosso. Lagune piatte segrete e spot di livello mondiale.",
+      "badge": "Kite Safari",
+      "title": "Insegui il Vento\nSul Mar Rosso",
+      "subtitle": "Avventure kite multi-spot lungo la costa più spettacolare dell'Egitto — adatte a tutti i livelli.",
+      "tripsHeading": "Opzioni Safari",
+      "trips": [
+        { "name": "Safari Mezza Giornata", "duration": "4 ore", "spots": 2, "note": "2 lagune, pranzo leggero incluso" },
+        { "name": "Safari Giornata Intera", "duration": "8 ore", "spots": 3, "note": "3 spot, BBQ pranzo & sessione al tramonto" },
+        { "name": "Kite & Immersione Combo", "duration": "Giorno intero", "spots": 2, "note": "Mattina immersione + pomeriggio kite" },
+        { "name": "Spedizione Multi-Giorno", "duration": "2–5 giorni", "spots": 5, "note": "Campeggio sotto le stelle, avventura totale" }
+      ],
+      "includes": [
+        "Trasporto da e per tutti gli spot",
+        "Guida locale & barca di sicurezza",
+        "Pasti & bevande",
+        "Attrezzatura disponibile a noleggio"
+      ],
+      "spotsHeading": "Spot Principali",
+      "spots": ["Laguna El Gouna", "Abu Soma", "Baia di Safaga", "Soma Bay", "Spiaggia El Mina"]
+    },
+    "rent": {
+      "metaTitle": "Noleggio Auto, Scooter & Moto a El Gouna | HolidaysAS",
+      "metaDesc": "Noleggio conveniente di auto, scooter e moto a El Gouna. Esplora il Mar Rosso a modo tuo.",
+      "badge": "Noleggio a El Gouna",
+      "title": "Esplora El Gouna\nCome Vuoi",
+      "subtitle": "Noleggi comodi e convenienti per scoprire El Gouna e la costa del Mar Rosso con i tuoi tempi.",
+      "carsHeading": "Auto",
+      "cars": [
+        { "model": "Economy (es. Kia Picanto)", "price": "25 € / giorno" },
+        { "model": "SUV Compatto (es. Dacia Duster)", "price": "40 € / giorno" },
+        { "model": "Berlina Automatica (es. Toyota Corolla)", "price": "35 € / giorno" }
+      ],
+      "scootersHeading": "Scooter",
+      "scooters": [
+        { "model": "Scooter 50cc", "price": "10 € / giorno" },
+        { "model": "Scooter 125cc", "price": "15 € / giorno" }
+      ],
+      "motorbikesHeading": "Moto",
+      "motorbikes": [
+        { "model": "Moto 150cc", "price": "20 € / giorno" },
+        { "model": "Moto 250cc", "price": "30 € / giorno" }
+      ],
+      "note": "* Prezzi inclusi casco e assicurazione base. Patente valida richiesta. Consegna gratuita in hotel a El Gouna."
+    }
+  }
 }

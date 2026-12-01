@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="sf-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="sf-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="sf-dune" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="sf-dune2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep blue sky -->
+  <rect width="1200" height="600" fill="url(#sf-sky)"/>
+
+  <!-- Stars / light specks in upper sky -->
+  <circle cx="120" cy="45"  r="1.5" fill="white" opacity="0.6"/>
+  <circle cx="280" cy="30"  r="1"   fill="white" opacity="0.5"/>
+  <circle cx="450" cy="52"  r="1.5" fill="white" opacity="0.55"/>
+  <circle cx="750" cy="38"  r="1"   fill="white" opacity="0.5"/>
+  <circle cx="980" cy="25"  r="1.5" fill="white" opacity="0.6"/>
+  <circle cx="1100" cy="48" r="1"   fill="white" opacity="0.45"/>
+
+  <!-- Moon -->
+  <circle cx="1080" cy="85" r="40" fill="#fefce8" opacity="0.9"/>
+  <circle cx="1100" cy="78" r="32" fill="#bfdbfe" opacity="0.6"/>
+
+  <!-- Sea / lagoon -->
+  <rect y="370" width="1200" height="230" fill="url(#sf-sea)"/>
+  <!-- Horizon glow -->
+  <rect y="363" width="1200" height="12" fill="#38bdf8" opacity="0.5"/>
+
+  <!-- Wave lines on sea -->
+  <path d="M0 400 Q 200 393 400 401 Q 600 408 800 400 Q 1000 393 1200 401" fill="none" stroke="white" stroke-width="1.5" opacity="0.3"/>
+  <path d="M0 425 Q 150 419 320 426 Q 500 433 700 424 Q 900 416 1200 426" fill="none" stroke="white" stroke-width="1"   opacity="0.22"/>
+  <path d="M0 460 Q 250 455 500 461 Q 750 467 1000 459 Q 1100 456 1200 461" fill="none" stroke="white" stroke-width="1" opacity="0.18"/>
+
+  <!-- Dhow boat silhouette on horizon -->
+  <g transform="translate(820, 362)" opacity="0.75">
+    <!-- Hull -->
+    <path d="M-55 0 Q-45-8 45-8 Q 55 0 50 8 L-50 8 Z" fill="#1e3a8a"/>
+    <!-- Mast -->
+    <line x1="0" y1="-8" x2="0" y2="-80" stroke="#1e3a8a" stroke-width="3"/>
+    <!-- Sail -->
+    <polygon points="0,-78  40,-30  0,-8" fill="#c7d2fe" opacity="0.9"/>
+    <polygon points="0,-78 -30,-35  0,-8" fill="#a5b4fc" opacity="0.75"/>
+  </g>
+
+  <!-- Sand dunes — left -->
+  <path d="M0 600 L0 440 Q 80 390 180 420 Q 260 445 300 500 L300 600 Z" fill="url(#sf-dune)"/>
+  <path d="M0 600 L0 470 Q 60 435 140 452 Q 200 462 240 490 L240 600 Z" fill="url(#sf-dune2)"/>
+
+  <!-- Sand dunes — right -->
+  <path d="M1200 600 L1200 440 Q 1120 390 1020 420 Q 940 445 900 500 L900 600 Z" fill="url(#sf-dune)"/>
+  <path d="M1200 600 L1200 470 Q 1140 435 1060 452 Q 1000 462 960 490 L960 600 Z" fill="url(#sf-dune2)"/>
+
+  <!-- ═══ KITES — multiple across sky ═══ -->
+
+  <!-- Kite 1 — large cyan, far right -->
+  <polygon points="980,80  1065,210  980,268  895,210" fill="#06b6d4"/>
+  <polygon points="980,80  1065,210  980,268"           fill="#0891b2"/>
+  <line x1="980" y1="80"  x2="980" y2="268" stroke="white" stroke-width="2.5" opacity="0.5"/>
+  <line x1="895" y1="210" x2="1065" y2="210" stroke="white" stroke-width="2.5" opacity="0.5"/>
+  <circle cx="980" cy="210" r="7" fill="white" opacity="0.65"/>
+  <path d="M980 268 Q 960 305 968 340 Q 975 375 958 400" fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="10 5"/>
+
+  <!-- Kite 2 — medium red, centre-right -->
+  <polygon points="680,105  752,228  680,282  608,228" fill="#ef4444"/>
+  <polygon points="680,105  752,228  680,282"           fill="#dc2626"/>
+  <line x1="680" y1="105" x2="680" y2="282" stroke="white" stroke-width="2" opacity="0.5"/>
+  <line x1="608" y1="228" x2="752" y2="228" stroke="white" stroke-width="2" opacity="0.5"/>
+  <path d="M680 282 Q 662 316 670 348 Q 678 380 662 408" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="8 4"/>
+
+  <!-- Kite 3 — medium yellow, centre -->
+  <polygon points="490,135  552,238  490,278  428,238" fill="#eab308"/>
+  <polygon points="490,135  552,238  490,278"           fill="#ca8a04"/>
+  <line x1="490" y1="135" x2="490" y2="278" stroke="white" stroke-width="2" opacity="0.5"/>
+  <line x1="428" y1="238" x2="552" y2="238" stroke="white" stroke-width="2" opacity="0.5"/>
+  <path d="M490 278 Q 475 308 482 338 Q 488 365 474 388" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="8 4"/>
+
+  <!-- Kite 4 — small green, left -->
+  <polygon points="280,148  330,230  280,262  230,230" fill="#22c55e"/>
+  <polygon points="280,148  330,230  280,262"           fill="#16a34a"/>
+  <line x1="280" y1="148" x2="280" y2="262" stroke="white" stroke-width="1.5" opacity="0.5"/>
+  <line x1="230" y1="230" x2="330" y2="230" stroke="white" stroke-width="1.5" opacity="0.5"/>
+  <path d="M280 262 Q 268 288 274 314 Q 280 338 268 358" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 3"/>
+
+  <!-- Kite 5 — tiny orange, far left high -->
+  <polygon points="130,88  160,148  130,172  100,148" fill="#f97316"/>
+  <polygon points="130,88  160,148  130,172"           fill="#ea580c"/>
+  <line x1="130" y1="88"  x2="130" y2="172" stroke="white" stroke-width="1.5" opacity="0.5"/>
+  <line x1="100" y1="148" x2="160" y2="148" stroke="white" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Kite 6 — tiny purple, upper centre -->
+  <polygon points="800,58  825,110  800,130  775,110" fill="#a855f7"/>
+  <polygon points="800,58  825,110  800,130"           fill="#9333ea"/>
+  <line x1="800" y1="58"  x2="800" y2="130" stroke="white" stroke-width="1.5" opacity="0.5"/>
+  <line x1="775" y1="110" x2="825" y2="110" stroke="white" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Kite lines to water -->
+  <line x1="895" y1="210" x2="850" y2="368" stroke="white" stroke-width="1.2" opacity="0.35"/>
+  <line x1="1065" y1="210" x2="975" y2="368" stroke="white" stroke-width="1.2" opacity="0.35"/>
+  <line x1="608" y1="228" x2="600" y2="368" stroke="white" stroke-width="1"   opacity="0.3"/>
+  <line x1="428" y1="238" x2="440" y2="368" stroke="white" stroke-width="1"   opacity="0.28"/>
+
+  <!-- Sea sparkles -->
+  <line x1="400" y1="410" x2="470" y2="410" stroke="white" stroke-width="2.5" opacity="0.3" stroke-linecap="round"/>
+  <line x1="650" y1="425" x2="730" y2="425" stroke="white" stroke-width="2"   opacity="0.25" stroke-linecap="round"/>
+  <line x1="900" y1="415" x2="965" y2="415" stroke="white" stroke-width="2"   opacity="0.22" stroke-linecap="round"/>
+</svg>

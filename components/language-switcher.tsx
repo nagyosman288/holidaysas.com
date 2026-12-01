@@ -1,6 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { localeInfo, locales, type Locale } from "@/lib/i18n";
 
 export function LanguageSwitcher({ current, label }: { current: Locale; label: string }) {
+  const pathname = usePathname();
+  // Strip the leading locale segment and keep everything after it
+  // e.g. "/en/kite-school" → "/kite-school", "/ar" → ""
+  const segments = pathname.split("/");
+  segments[1] = "LANG";
+  const pathSuffix = segments.slice(1).join("/").replace("LANG", "");
+
   return (
     <nav aria-label={label}>
       <ul className="flex items-center gap-0.5 text-[13px] font-medium tracking-wide">
@@ -10,7 +20,7 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
           return (
             <li key={code}>
               <a
-                href={`/${code}`}
+                href={`/${code}${pathSuffix}`}
                 hrefLang={info.htmlLang}
                 lang={info.htmlLang}
                 dir={info.dir}

@@ -88,6 +88,42 @@ const icons = {
       <path d="M8 7h9v9" />
     </svg>
   ),
+  kite: (
+    <svg {...iconProps}>
+      <path d="M12 3 19 13 12 18 5 13Z" />
+      <path d="M12 18 11 22" />
+      <path d="M5 13h14M12 3v15" />
+    </svg>
+  ),
+  bed: (
+    <svg {...iconProps}>
+      <path d="M2 4v16" />
+      <path d="M2 8h18a2 2 0 0 1 2 2v10" />
+      <path d="M2 17h20" />
+      <path d="M6 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
+    </svg>
+  ),
+  van: (
+    <svg {...iconProps}>
+      <rect x="1" y="3" width="15" height="13" rx="2" />
+      <path d="M16 8h4l3 5v3h-7V8Z" />
+      <circle cx="5.5" cy="18.5" r="2.5" />
+      <circle cx="18.5" cy="18.5" r="2.5" />
+    </svg>
+  ),
+  compass: (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16.2 7.8-2.2 6.2-6.2 2.2 2.2-6.2 6.2-2.2Z" />
+    </svg>
+  ),
+  key: (
+    <svg {...iconProps}>
+      <circle cx="7.5" cy="15.5" r="5.5" />
+      <path d="m21 2-9.6 9.6" />
+      <path d="m15.5 7.5 3 3L22 7l-3-3" />
+    </svg>
+  ),
 };
 
 /* ---------- Icon pill: only the icon shows; text slides out on hover / focus / tap ---------- */
@@ -266,6 +302,35 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <Slot index={1}>
                 <IconLink href={`tel:${site.phone.e164}`} tone="light" icon={icons.phone}>
                   <span dir="ltr">{site.phone.display}</span>
+                </IconLink>
+              </Slot>
+            </div>
+
+            {/* ── Service page quick links — icon only, text on hover ── */}
+            <div className="mt-3 flex flex-nowrap items-center gap-2.5">
+              <Slot index={0}>
+                <IconLink href={`/${lang}/kite-school`} tone="light" icon={icons.kite}>
+                  {t.nav.kiteSchool}
+                </IconLink>
+              </Slot>
+              <Slot index={1}>
+                <IconLink href={`/${lang}/studios`} tone="light" icon={icons.bed}>
+                  {t.nav.studios}
+                </IconLink>
+              </Slot>
+              <Slot index={2}>
+                <IconLink href={`/${lang}/transport`} tone="light" icon={icons.van}>
+                  {t.nav.transport}
+                </IconLink>
+              </Slot>
+              <Slot index={3}>
+                <IconLink href={`/${lang}/kite-safari`} tone="light" icon={icons.compass}>
+                  {t.nav.kiteSafari}
+                </IconLink>
+              </Slot>
+              <Slot index={4} flip>
+                <IconLink href={`/${lang}/rent`} tone="light" icon={icons.key} flip>
+                  {t.nav.rent}
                 </IconLink>
               </Slot>
             </div>

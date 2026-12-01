@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="st-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#f97316"/>
+      <stop offset="45%"  stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <linearGradient id="st-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#e5c88a"/>
+      <stop offset="100%" stop-color="#c9a76a"/>
+    </linearGradient>
+    <linearGradient id="st-pool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="st-build" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#fff9f0"/>
+      <stop offset="100%" stop-color="#f0e6d2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky sunset -->
+  <rect width="1200" height="600" fill="url(#st-sky)"/>
+  <!-- Sun -->
+  <circle cx="145" cy="275" r="68" fill="#fef08a" opacity="0.92"/>
+  <circle cx="145" cy="275" r="92" fill="#fde68a" opacity="0.22"/>
+  <!-- Horizon glow -->
+  <rect y="405" width="1200" height="8" fill="#fbbf24" opacity="0.3"/>
+
+  <!-- Clouds (sunset-tinted) -->
+  <ellipse cx="750" cy="78"  rx="105" ry="30" fill="#fed7aa" opacity="0.65"/>
+  <ellipse cx="840" cy="62"  rx="72"  ry="23" fill="#fdba74" opacity="0.6"/>
+  <ellipse cx="665" cy="74"  rx="58"  ry="20" fill="#fed7aa" opacity="0.5"/>
+  <ellipse cx="380" cy="100" rx="80"  ry="24" fill="#fecaca" opacity="0.4"/>
+  <ellipse cx="445" cy="88"  rx="55"  ry="18" fill="#fecaca" opacity="0.4"/>
+
+  <!-- Ground / sandy terrace -->
+  <rect y="412" width="1200" height="188" fill="url(#st-ground)"/>
+  <path d="M0 412 Q 600 402 1200 412" fill="#c9a76a"/>
+
+  <!-- ═══ BUILDING — 3-storey Mediterranean ═══ -->
+  <!-- Shadow -->
+  <rect x="345" y="418" width="510" height="14" rx="4" fill="#b8955a" opacity="0.5"/>
+
+  <!-- Left wing -->
+  <rect x="345" y="260" width="135" height="162" rx="3" fill="url(#st-build)"/>
+  <!-- Right wing -->
+  <rect x="720" y="260" width="135" height="162" rx="3" fill="url(#st-build)"/>
+  <!-- Centre main block -->
+  <rect x="380" y="195" width="440" height="227" rx="4" fill="url(#st-build)"/>
+
+  <!-- Parapet row (decorative merlons) -->
+  <rect x="380" y="186" width="440" height="16" rx="2" fill="#ede0c8"/>
+  <rect x="380" y="178" width="38" height="16" rx="2" fill="#ede0c8"/>
+  <rect x="432" y="178" width="38" height="16" rx="2" fill="#ede0c8"/>
+  <rect x="484" y="178" width="38" height="16" rx="2" fill="#ede0c8"/>
+  <rect x="536" y="178" width="38" height="16" rx="2" fill="#ede0c8"/>
+  <rect x="588" y="178" width="38" height="16" rx="2" fill="#ede0c8"/>
+  <rect x="640" y="178" width="38" height="16" rx="2" fill="#ede0c8"/>
+  <rect x="692" y="178" width="38" height="16" rx="2" fill="#ede0c8"/>
+  <rect x="744" y="178" width="38" height="16" rx="2" fill="#ede0c8"/>
+
+  <!-- Top-floor windows (arched) -->
+  <rect x="410" y="215" width="58" height="70" rx="29" fill="#bae6fd" opacity="0.85"/>
+  <rect x="492" y="215" width="58" height="70" rx="29" fill="#93c5fd" opacity="0.8"/>
+  <rect x="574" y="215" width="58" height="70" rx="29" fill="#bae6fd" opacity="0.85"/>
+  <rect x="656" y="215" width="58" height="70" rx="29" fill="#93c5fd" opacity="0.8"/>
+  <rect x="738" y="215" width="58" height="70" rx="29" fill="#bae6fd" opacity="0.8"/>
+
+  <!-- Mid-floor windows -->
+  <rect x="410" y="305" width="52" height="52" rx="4" fill="#93c5fd" opacity="0.75"/>
+  <rect x="488" y="305" width="52" height="52" rx="4" fill="#bae6fd" opacity="0.75"/>
+  <rect x="744" y="305" width="52" height="52" rx="4" fill="#93c5fd" opacity="0.75"/>
+  <rect x="666" y="305" width="52" height="52" rx="4" fill="#bae6fd" opacity="0.75"/>
+
+  <!-- Left-wing windows -->
+  <rect x="365" y="285" width="44" height="44" rx="4" fill="#93c5fd" opacity="0.65"/>
+  <rect x="365" y="345" width="44" height="44" rx="4" fill="#bae6fd" opacity="0.6"/>
+  <!-- Right-wing windows -->
+  <rect x="791" y="285" width="44" height="44" rx="4" fill="#93c5fd" opacity="0.65"/>
+  <rect x="791" y="345" width="44" height="44" rx="4" fill="#bae6fd" opacity="0.6"/>
+
+  <!-- Entrance arch -->
+  <rect x="556" y="336" width="88" height="86" rx="4" fill="#78909c" opacity="0.25"/>
+  <path d="M556 368 Q 600 320 644 368" fill="#546e7a" opacity="0.3"/>
+  <!-- Door -->
+  <rect x="572" y="378" width="56" height="44" rx="3" fill="#455a64" opacity="0.4"/>
+
+  <!-- ═══ POOL ═══ -->
+  <ellipse cx="600" cy="460" rx="195" ry="38" fill="url(#st-pool)" opacity="0.9"/>
+  <ellipse cx="600" cy="460" rx="198" ry="40" fill="none" stroke="#e0f2fe" stroke-width="3" opacity="0.65"/>
+  <!-- Reflections -->
+  <ellipse cx="555" cy="451" rx="65"  ry="13" fill="white" opacity="0.22"/>
+  <ellipse cx="630" cy="466" rx="40"  ry="8"  fill="white" opacity="0.14"/>
+
+  <!-- ═══ PALM TREES ═══ -->
+  <!-- Palm A — left -->
+  <path d="M270 420 Q 265 370 268 320 Q 272 270 265 220 Q 260 190 265 165" stroke="#92650a" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <ellipse transform="translate(265,165) rotate(-55)" cx="-14" cy="-22" rx="54" ry="11" fill="#166534"/>
+  <ellipse transform="translate(265,165) rotate(-25)" cx="10"  cy="-20" rx="50" ry="10" fill="#15803d"/>
+  <ellipse transform="translate(265,165) rotate(10)"  cx="22"  cy="-14" rx="48" ry="10" fill="#166534"/>
+  <ellipse transform="translate(265,165) rotate(42)"  cx="12"  cy="-5"  rx="45" ry="9"  fill="#15803d"/>
+  <ellipse transform="translate(265,165) rotate(68)"  cx="-4"  cy="4"   rx="42" ry="9"  fill="#166534"/>
+  <ellipse transform="translate(265,165) rotate(-80)" cx="-22" cy="-8"  rx="44" ry="9"  fill="#15803d"/>
+
+  <!-- Palm B — right -->
+  <path d="M935 418 Q 940 368 937 318 Q 933 268 940 218 Q 946 188 940 162" stroke="#92650a" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <ellipse transform="translate(940,162) rotate(-50)" cx="-14" cy="-22" rx="52" ry="10" fill="#166534"/>
+  <ellipse transform="translate(940,162) rotate(-20)" cx="10"  cy="-20" rx="48" ry="10" fill="#15803d"/>
+  <ellipse transform="translate(940,162) rotate(14)"  cx="22"  cy="-13" rx="46" ry="9"  fill="#166534"/>
+  <ellipse transform="translate(940,162) rotate(46)"  cx="12"  cy="-4"  rx="43" ry="9"  fill="#15803d"/>
+  <ellipse transform="translate(940,162) rotate(72)"  cx="-4"  cy="5"   rx="40" ry="8"  fill="#166534"/>
+  <ellipse transform="translate(940,162) rotate(-76)" cx="-22" cy="-7"  rx="42" ry="9"  fill="#15803d"/>
+
+  <!-- Palm C — far left smaller -->
+  <path d="M100 422 Q 96 382 100 342 Q 104 302 98 272 Q 94 252 98 235" stroke="#92650a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <ellipse transform="translate(98,235) rotate(-55)" cx="-11" cy="-18" rx="42" ry="9" fill="#166534"/>
+  <ellipse transform="translate(98,235) rotate(-22)" cx="8"   cy="-17" rx="40" ry="8" fill="#15803d"/>
+  <ellipse transform="translate(98,235) rotate(12)"  cx="17"  cy="-11" rx="38" ry="8" fill="#166534"/>
+  <ellipse transform="translate(98,235) rotate(42)"  cx="9"   cy="-4"  rx="36" ry="7" fill="#15803d"/>
+  <ellipse transform="translate(98,235) rotate(-78)" cx="-17" cy="-6"  rx="38" ry="8" fill="#166534"/>
+</svg>
