@@ -6,6 +6,8 @@
   "badge": "Luxury @Seaside Holidays & Bespoke Escapes",
   "heroTitle": "Comfort ed Eleganza Senza Pari sulle Migliori Coste del Mondo",
   "heroSubtitle": "Il tuo portale di prenotazione per tutti i servizi",
+  "visits": "1.000+",
+  "visitsLabel": "visitatori soddisfatti",
   "ctaWhatsApp": "Chatta e Prenota su WhatsApp",
   "ctaCall": "Chiamaci Direttamente",
   "languageLabel": "Lingua",
@@ -50,7 +52,7 @@
         { "name": "Corso Water Start", "duration": "10 ore", "price": "450 €", "note": "Surf con tavola da zero" },
         { "name": "Sessione Avanzata", "duration": "1 ora", "price": "50 €", "note": "Salti, transizioni & trick" }
       ],
-      "rentHeading": "El Gouna — Prezzi Noleggio Attrezzatura",
+      "rentHeading": "St@r Gate Beach — Prezzi Noleggio Attrezzatura",
       "rentals": [
         { "item": "Aquilone (12m / 14m)", "price": "30 € / ora" },
         { "item": "Aquilone + Tavola", "price": "40 € / ora" },
@@ -60,7 +62,7 @@
       ],
       "rentNote": "* Prezzi per sessione. Sconti volume disponibili. Attrezzatura nuova di stagione.",
       "locationHeading": "Dove Siamo",
-      "location": "Spiaggia di El Gouna, Mar Rosso, Egitto",
+      "location": "St@r Gate Beach, Mar Rosso, Egitto",
       "includes": ["Istruttori IKO certificati", "Tutta l'attrezzatura di sicurezza", "Briefing teorico in spiaggia", "Foto & video della tua sessione"]
     },
     "studios": {

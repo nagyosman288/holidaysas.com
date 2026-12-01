@@ -6,6 +6,8 @@
   "badge": "Luxury @Seaside Holidays & Bespoke Escapes",
   "heroTitle": "Unrivaled Comfort & Elegance on the World's Best Coastlines",
   "heroSubtitle": "Your booking portal for Services",
+  "visits": "1,000+",
+  "visitsLabel": "happy visitors",
   "ctaWhatsApp": "Chat & Book via WhatsApp",
   "ctaCall": "Call Us Directly",
   "languageLabel": "Language",
@@ -50,7 +52,7 @@
         { "name": "Water Start Course", "duration": "10 hours", "price": "450 €", "note": "Board riding from scratch" },
         { "name": "Advanced Session", "duration": "1 hour", "price": "50 €", "note": "Jumps, transitions & tricks" }
       ],
-      "rentHeading": "El Gouna — Gear Rental Prices",
+      "rentHeading": "St@r Gate Beach — Gear Rental Prices",
       "rentals": [
         { "item": "Kite (12m / 14m)", "price": "30 € / hr" },
         { "item": "Kite + Board combo", "price": "40 € / hr" },
@@ -60,7 +62,7 @@
       ],
       "rentNote": "* Prices are per session. Volume discounts available. All rental gear is brand new season stock.",
       "locationHeading": "Location",
-      "location": "El Gouna Beach, Red Sea, Egypt",
+      "location": "St@r Gate Beach, Red Sea, Egypt",
       "includes": ["Certified IKO instructors", "All safety equipment", "Theory & beach briefing", "Photos & video of your session"]
     },
     "studios": {

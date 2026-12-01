@@ -293,6 +293,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t.heroSubtitle}
             </p>
 
+            {/* Visits counter */}
+            <div className="mt-4 inline-flex items-baseline gap-1.5 rounded-full bg-ink/8 px-4 py-1.5">
+              <span className="font-display text-lg font-semibold text-bronze" dir="ltr">{t.visits}</span>
+              <span className="text-xs font-medium text-ink/60">{t.visitsLabel}</span>
+            </div>
+
             <div className="mt-6 flex flex-nowrap items-center gap-2.5 sm:mt-8">
               <Slot index={0}>
                 <IconLink href={site.whatsApp.link} external tone="whatsapp" icon={icons.chat}>

@@ -6,6 +6,8 @@
   "badge": "Luxury @Seaside Holidays & Bespoke Escapes",
   "heroTitle": "世界最美海岸线上无与伦比的舒适与优雅",
   "heroSubtitle": "您的一站式服务预订平台",
+  "visits": "1,000+",
+  "visitsLabel": "位满意访客",
   "ctaWhatsApp": "通过WhatsApp聊天预订",
   "ctaCall": "直接致电我们",
   "languageLabel": "语言",
@@ -50,7 +52,7 @@
         { "name": "水上启动课程", "duration": "10小时", "price": "450 €", "note": "从零开始板上骑行" },
         { "name": "进阶课程", "duration": "1小时", "price": "50 €", "note": "跳跃、转向与技巧" }
       ],
-      "rentHeading": "艾尔古纳 — 装备租赁价格",
+      "rentHeading": "St@r Gate Beach — 装备租赁价格",
       "rentals": [
         { "item": "风筝（12m / 14m）", "price": "30 € / 小时" },
         { "item": "风筝 + 冲浪板套装", "price": "40 € / 小时" },
@@ -60,7 +62,7 @@
       ],
       "rentNote": "* 价格按次计算。批量预订可享折扣。所有租赁装备均为本季新品。",
       "locationHeading": "位置",
-      "location": "艾尔古纳海滩，红海，埃及",
+      "location": "St@r Gate 海滩，红海，埃及",
       "includes": ["IKO认证教练", "全套安全装备", "理论讲解与海滩简报", "课程照片与视频"]
     },
     "studios": {
