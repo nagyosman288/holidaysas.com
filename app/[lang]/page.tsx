@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import heroDesktop from "@/assets/hero-desktop.jpg";
 import { HeroBackground } from "@/components/hero-background";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { DesktopNav } from "@/components/page-shell";
 import { TapToReveal } from "@/components/tap-to-reveal";
 import { getDictionary } from "@/lib/dictionaries";
 import { hasLocale, localeInfo, locales } from "@/lib/i18n";
@@ -265,6 +266,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               by {site.brand}
             </span>
           </a>
+
+          <DesktopNav lang={lang} t={t} activePage="home" />
 
           <div className="flex items-center gap-4 md:gap-6">
             <LanguageSwitcher current={lang} label={t.languageLabel} />
