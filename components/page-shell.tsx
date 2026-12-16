@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { NavSelect } from "@/components/nav-select";
 import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionaries";
 import { site } from "@/lib/site";
@@ -55,7 +54,11 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
               <span className="font-display text-[1.4rem] font-semibold tracking-tight text-ink">
                 Holidays<span className="text-bronze">AS</span>
               </span>
-              <span className="hidden md:block text-[6px] font-medium uppercase tracking-[0.3em] text-ink/35">
+              {/* Mobile only: "Select" under the logo */}
+              <span className="md:hidden py-1 font-display text-[19px] font-semibold tracking-tight text-ink">
+                Select
+              </span>
+              <span className="mt-0.5 text-[6px] font-medium uppercase tracking-[0.3em] text-ink/35">
                 by {site.brand}
               </span>
             </a>
@@ -90,20 +93,6 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
                 {chatIcon}
               </a>
             </div>
-          </div>
-
-          {/* Mobile nav row — full-width select below main row */}
-          <div className="flex md:hidden flex-col pb-2 gap-1">
-            <NavSelect
-              items={navLinks.map(({ key, href }) => ({
-                label: t.nav[key],
-                href: href(lang),
-                active: activePage === key,
-              }))}
-            />
-            <span className="text-left text-[6px] font-medium uppercase tracking-[0.3em] text-ink/35 pl-4">
-              by {site.brand}
-            </span>
           </div>
         </div>
       </header>
