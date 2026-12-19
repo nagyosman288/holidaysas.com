@@ -259,10 +259,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               Holidays<span className="text-bronze">AS</span>
             </span>
             {/* Mobile only: "Select" under the logo */}
-            <span className="md:hidden py-1 font-display text-[24px] font-semibold tracking-tight text-ink">
+            <span className="md:hidden py-1 font-display text-[24px] font-semibold tracking-tight text-black">
               Select
             </span>
-            <span className="mt-1 text-[8px] font-medium uppercase tracking-[0.3em] text-ink/55">
+            <span className="mt-1 text-[7px] font-medium uppercase tracking-[0.3em] text-ink/55">
               by {site.brand}
             </span>
           </a>
