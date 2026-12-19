@@ -262,7 +262,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <span className="md:hidden py-1 font-display text-[24px] font-semibold tracking-tight text-black">
               Select
             </span>
-            <span className="mt-1 text-[7px] font-medium uppercase tracking-[0.3em] text-ink/55">
+            <span className="mt-1 text-[5px] font-medium uppercase tracking-[0.3em] text-ink/55">
               by {site.brand}
             </span>
           </a>
