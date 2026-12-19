@@ -88,7 +88,7 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
               <span className="md:hidden py-1 font-display text-[24px] font-semibold tracking-tight text-black">
                 Select
               </span>
-              <span className="mt-0.5 text-[4px] font-medium uppercase tracking-[0.3em] text-ink/35">
+              <span className="mt-0.5 text-[7px] font-medium uppercase tracking-[0.3em] text-ink/35">
                 by {site.brand}
               </span>
             </a>
