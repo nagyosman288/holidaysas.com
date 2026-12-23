@@ -26,7 +26,12 @@ html:lang(zh) {
 
 /* Display (headline) font per script */
 html:lang(ar) .font-display {
-  font-family: var(--font-naskh), var(--font-alexandria), serif;
+  font-family: var(--font-alexandria), var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+}
+/* The logo keeps the brand font in Arabic too */
+html:lang(ar) header [dir="ltr"] .font-display,
+html:lang(ar) footer .font-display[dir="ltr"] {
+  font-family: var(--font-display);
 }
 html:lang(ar) h1 {
   line-height: 1.35;

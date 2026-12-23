@@ -6,6 +6,7 @@
   "badge": "Luxury @Seaside Holidays & Bespoke Escapes",
   "heroTitle": "Comfort ed Eleganza Senza Pari",
   "heroSubtitle": "Il tuo portale di prenotazione per tutti i servizi",
+  "locationNote": "El Ahyaa, o dove confermato nella prenotazione via WhatsApp o e-mail",
   "visits": "1.000+",
   "visitsLabel": "visitatori soddisfatti",
   "ctaWhatsApp": "Chatta e Prenota su WhatsApp",
@@ -14,7 +15,7 @@
   "heroAlt": "Mare turchese idilliaco con sdraio su sabbia bianca",
   "filter": {
     "destination": "Destinazione",
-    "destinationPlaceholder": "Mar Rosso & El Gouna",
+    "destinationPlaceholder": "Mar Rosso & El Ahyaa",
     "stayType": "Tipo di Soggiorno",
     "stayTypePlaceholder": "Villa con Piscina Privata",
     "guests": "Ospiti",
@@ -35,10 +36,16 @@
     "callUs": "Chiamaci",
     "inquire": "Richiedi Info"
   },
+  "confirm": {
+    "whatsApp": "Aprire WhatsApp per continuare la prenotazione?",
+    "email": "Aprire la tua app e-mail per scriverci?",
+    "continue": "Continua",
+    "cancel": "Annulla"
+  },
   "pages": {
     "kiteSchool": {
       "metaTitle": "St@r Gate Beach School — Lezioni & Noleggio | HolidaysAS",
-      "metaDesc": "Lezioni di kitesurf professionali a El Gouna da 50 € / ora. Tutti i livelli. Attrezzatura inclusa.",
+      "metaDesc": "Lezioni di kitesurf professionali a El Ahyaa da 50 € / ora. Tutti i livelli. Attrezzatura inclusa.",
       "badge": "St@r Gate Beach School",
       "title": "Impara il Kite\na St@r Gate Beach",
       "subtitle": "Coaching professionale per principianti e avanzati nelle acque piatte del Mar Rosso.",
@@ -66,11 +73,11 @@
       "includes": ["Istruttori IKO certificati", "Tutta l'attrezzatura di sicurezza", "Briefing teorico in spiaggia", "Foto & video della tua sessione"]
     },
     "studios": {
-      "metaTitle": "Appartamenti El Gouna — Soggiorni Balneari | HolidaysAS",
-      "metaDesc": "Appartamenti arredati a due passi dal Mar Rosso a El Gouna. Brevi o lunghi soggiorni disponibili.",
-      "badge": "Appartamenti El Gouna",
+      "metaTitle": "Appartamenti El Ahyaa — Soggiorni Balneari | HolidaysAS",
+      "metaDesc": "Appartamenti arredati a due passi dal Mar Rosso a El Ahyaa. Brevi o lunghi soggiorni disponibili.",
+      "badge": "Appartamenti El Ahyaa",
       "title": "La Tua Casa\nSul Mare",
-      "subtitle": "Luminosi appartamenti completamente attrezzati a El Gouna, ideali per kitesurfer, sub e amanti della spiaggia.",
+      "subtitle": "Luminosi appartamenti completamente attrezzati a El Ahyaa, ideali per kitesurfer, sub e amanti della spiaggia.",
       "featuresHeading": "Cosa È Incluso",
       "features": [
         "Aria condizionata & Wi-Fi",
@@ -89,15 +96,15 @@
       "note": "Le tariffe variano per stagione. Contattaci su WhatsApp per prezzi e disponibilità aggiornati."
     },
     "transport": {
-      "metaTitle": "Trasporti El Gouna | HolidaysAS",
-      "metaDesc": "Trasferimenti privati, navette aeroportuali e trasporto locale a El Gouna e nella regione del Mar Rosso.",
+      "metaTitle": "Trasporti El Ahyaa | HolidaysAS",
+      "metaDesc": "Trasferimenti privati, navette aeroportuali e trasporto locale a El Ahyaa e nella regione del Mar Rosso.",
       "badge": "Servizi di Trasporto",
-      "title": "Muoviti\na El Gouna",
-      "subtitle": "Trasferimenti privati affidabili — dall'Aeroporto di Hurghada a El Gouna e ovunque nel territorio.",
+      "title": "Muoviti\na El Ahyaa",
+      "subtitle": "Trasferimenti privati affidabili — dall'Aeroporto di Hurghada a El Ahyaa e ovunque nel territorio.",
       "servicesHeading": "I Nostri Servizi",
       "services": [
-        { "name": "Trasferimento Aeroporto", "detail": "Aeroporto Hurghada ↔ El Gouna", "icon": "plane" },
-        { "name": "Navetta Hotel", "detail": "Qualsiasi hotel o resort a El Gouna", "icon": "hotel" },
+        { "name": "Trasferimento Aeroporto", "detail": "Aeroporto Hurghada ↔ El Ahyaa", "icon": "plane" },
+        { "name": "Navetta Hotel", "detail": "Qualsiasi hotel o resort a El Ahyaa", "icon": "hotel" },
         { "name": "Transfer Kite Spot", "detail": "Spiaggia, laguna e punti di lancio", "icon": "wind" },
         { "name": "Gita in Città", "detail": "Luxor, Cairo, Siwa e altro", "icon": "map" },
         { "name": "Transfer Notturno", "detail": "Rientro sicuro da ristoranti & bar", "icon": "moon" }
@@ -111,8 +118,8 @@
       "note": "Tutti gli autisti sono autorizzati e parlano inglese. Disponibili 24/7. Prenota con almeno 2 ore di anticipo."
     },
     "kiteSafari": {
-      "metaTitle": "El Gouna Kite Safari — Scopri Spot Nascosti | HolidaysAS",
-      "metaDesc": "Safari kite giornalieri a El Gouna e nel Mar Rosso. Lagune piatte segrete e spot di livello mondiale.",
+      "metaTitle": "El Ahyaa Kite Safari — Scopri Spot Nascosti | HolidaysAS",
+      "metaDesc": "Safari kite giornalieri a El Ahyaa e nel Mar Rosso. Lagune piatte segrete e spot di livello mondiale.",
       "badge": "Kite Safari",
       "title": "Insegui il Vento\nSul Mar Rosso",
       "subtitle": "Avventure kite multi-spot lungo la costa più spettacolare dell'Egitto — adatte a tutti i livelli.",
@@ -130,14 +137,14 @@
         "Attrezzatura disponibile a noleggio"
       ],
       "spotsHeading": "Spot Principali",
-      "spots": ["Laguna El Gouna", "Abu Soma", "Baia di Safaga", "Soma Bay", "Spiaggia El Mina"]
+      "spots": ["Abu Soma", "Baia di Safaga", "Soma Bay", "Spiaggia El Mina"]
     },
     "rent": {
-      "metaTitle": "Noleggio Auto, Scooter & Moto a El Gouna | HolidaysAS",
-      "metaDesc": "Noleggio conveniente di auto, scooter e moto a El Gouna. Esplora il Mar Rosso a modo tuo.",
-      "badge": "Noleggio a El Gouna",
-      "title": "Esplora El Gouna\nCome Vuoi",
-      "subtitle": "Noleggi comodi e convenienti per scoprire El Gouna e la costa del Mar Rosso con i tuoi tempi.",
+      "metaTitle": "Noleggio Auto, Scooter & Moto a El Ahyaa | HolidaysAS",
+      "metaDesc": "Noleggio conveniente di auto, scooter e moto a El Ahyaa. Esplora il Mar Rosso a modo tuo.",
+      "badge": "Noleggio a El Ahyaa",
+      "title": "Esplora El Ahyaa\nCome Vuoi",
+      "subtitle": "Noleggi comodi e convenienti per scoprire El Ahyaa e la costa del Mar Rosso con i tuoi tempi.",
       "carsHeading": "Auto",
       "cars": [
         { "model": "Economy (es. Kia Picanto)", "price": "25 € / giorno" },
@@ -154,7 +161,7 @@
         { "model": "Moto 150cc", "price": "20 € / giorno" },
         { "model": "Moto 250cc", "price": "30 € / giorno" }
       ],
-      "note": "* Prezzi inclusi casco e assicurazione base. Patente valida richiesta. Consegna gratuita in hotel a El Gouna."
+      "note": "* Prezzi inclusi casco e assicurazione base. Patente valida richiesta. Consegna gratuita in hotel a El Ahyaa."
     }
   }
 }

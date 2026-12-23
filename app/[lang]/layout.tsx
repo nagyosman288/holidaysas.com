@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Alexandria, Cormorant_Garamond, Jost, Noto_Naskh_Arabic } from "next/font/google";
+import { Alexandria, Cormorant_Garamond, Jost } from "next/font/google";
 import { notFound } from "next/navigation";
+import { ConfirmContact } from "@/components/confirm-contact";
+import { getDictionary } from "@/lib/dictionaries";
 import { hasLocale, localeInfo, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import "../globals.css";
@@ -12,7 +14,7 @@ const jost = Jost({
   display: "swap",
 });
 
-// Alexandria: Arabic. Not preloaded, so other languages never download it.
+// Alexandria: all Arabic text, headlines included. Not preloaded, so other languages never download it.
 const alexandria = Alexandria({
   subsets: ["arabic"],
   variable: "--font-alexandria",
@@ -25,14 +27,6 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin", "cyrillic"],
   variable: "--font-cormorant",
   display: "swap",
-});
-
-// Noto Naskh Arabic: Arabic headlines. Not preloaded, like Alexandria.
-const naskh = Noto_Naskh_Arabic({
-  subsets: ["arabic"],
-  variable: "--font-naskh",
-  display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -51,15 +45,19 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
+  const t = await getDictionary(lang);
   const { htmlLang, dir } = localeInfo[lang];
 
   return (
     <html
       lang={htmlLang}
       dir={dir}
-      className={`${jost.variable} ${alexandria.variable} ${cormorant.variable} ${naskh.variable} antialiased`}
+      className={`${jost.variable} ${alexandria.variable} ${cormorant.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <ConfirmContact t={t.confirm} />
+      </body>
     </html>
   );
 }

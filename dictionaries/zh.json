@@ -6,6 +6,7 @@
   "badge": "Luxury @Seaside Holidays & Bespoke Escapes",
   "heroTitle": "无与伦比的舒适与优雅",
   "heroSubtitle": "您的一站式服务预订平台",
+  "locationNote": "艾尔阿赫亚，或以 WhatsApp / 电子邮件确认的预订地点为准",
   "visits": "1,000+",
   "visitsLabel": "位满意访客",
   "ctaWhatsApp": "通过WhatsApp聊天预订",
@@ -14,7 +15,7 @@
   "heroAlt": "白色沙滩上躺椅与碧蓝海水的完美画面",
   "filter": {
     "destination": "目的地",
-    "destinationPlaceholder": "红海与艾尔古纳",
+    "destinationPlaceholder": "红海与艾尔阿赫亚",
     "stayType": "住宿类型",
     "stayTypePlaceholder": "私人泳池别墅",
     "guests": "宾客",
@@ -35,10 +36,16 @@
     "callUs": "致电我们",
     "inquire": "立即咨询"
   },
+  "confirm": {
+    "whatsApp": "打开 WhatsApp 继续预订？",
+    "email": "打开电子邮件应用与我们联系？",
+    "continue": "继续",
+    "cancel": "取消"
+  },
   "pages": {
     "kiteSchool": {
       "metaTitle": "St@r Gate Beach 学校 — 课程与租赁 | HolidaysAS",
-      "metaDesc": "艾尔古纳专业风筝冲浪课程，每小时50欧元起。适合所有水平。装备已包含。",
+      "metaDesc": "艾尔阿赫亚专业风筝冲浪课程，每小时50欧元起。适合所有水平。装备已包含。",
       "badge": "St@r Gate Beach 学校",
       "title": "在 St@r Gate Beach\n学习风筝冲浪",
       "subtitle": "在红海平坦水面上，为初学者到高级冲浪者提供专业指导。",
@@ -66,11 +73,11 @@
       "includes": ["IKO认证教练", "全套安全装备", "理论讲解与海滩简报", "课程照片与视频"]
     },
     "studios": {
-      "metaTitle": "艾尔古纳公寓 — 海滨度假住宿 | HolidaysAS",
-      "metaDesc": "艾尔古纳红海边全装修公寓。提供短期和长期入住，通过HolidaysAS预订。",
-      "badge": "艾尔古纳公寓",
+      "metaTitle": "艾尔阿赫亚公寓 — 海滨度假住宿 | HolidaysAS",
+      "metaDesc": "艾尔阿赫亚红海边全装修公寓。提供短期和长期入住，通过HolidaysAS预订。",
+      "badge": "艾尔阿赫亚公寓",
       "title": "您在海边\n的家",
-      "subtitle": "艾尔古纳明亮、全套设施公寓——为风筝冲浪者、潜水员和海滩爱好者量身打造。",
+      "subtitle": "艾尔阿赫亚明亮、全套设施公寓——为风筝冲浪者、潜水员和海滩爱好者量身打造。",
       "featuresHeading": "包含内容",
       "features": [
         "空调与Wi-Fi",
@@ -89,15 +96,15 @@
       "note": "价格因季节而异。通过WhatsApp联系我们获取最新价格和空房信息。"
     },
     "transport": {
-      "metaTitle": "艾尔古纳交通服务 | HolidaysAS",
-      "metaDesc": "艾尔古纳及红海地区私人接送、机场接机和本地交通服务。",
+      "metaTitle": "艾尔阿赫亚交通服务 | HolidaysAS",
+      "metaDesc": "艾尔阿赫亚及红海地区私人接送、机场接机和本地交通服务。",
       "badge": "交通服务",
-      "title": "畅行\n艾尔古纳",
-      "subtitle": "可靠舒适的私人接送——从胡尔加达机场到艾尔古纳及周边各处。",
+      "title": "畅行\n艾尔阿赫亚",
+      "subtitle": "可靠舒适的私人接送——从胡尔加达机场到艾尔阿赫亚及周边各处。",
       "servicesHeading": "我们的服务",
       "services": [
-        { "name": "机场接送", "detail": "胡尔加达机场 ↔ 艾尔古纳", "icon": "plane" },
-        { "name": "酒店班车", "detail": "艾尔古纳任意酒店或度假村", "icon": "hotel" },
+        { "name": "机场接送", "detail": "胡尔加达机场 ↔ 艾尔阿赫亚", "icon": "plane" },
+        { "name": "酒店班车", "detail": "艾尔阿赫亚任意酒店或度假村", "icon": "hotel" },
         { "name": "风筝点接送", "detail": "海滩、泻湖和起飞点", "icon": "wind" },
         { "name": "城市一日游", "detail": "卢克索、开罗、锡瓦等", "icon": "map" },
         { "name": "夜间接送", "detail": "餐厅与酒吧安全返程", "icon": "moon" }
@@ -111,8 +118,8 @@
       "note": "所有司机均持有执照且会说英语。全天候24小时服务。请至少提前2小时预订。"
     },
     "kiteSafari": {
-      "metaTitle": "艾尔古纳风筝探险 — 发现隐秘景点 | HolidaysAS",
-      "metaDesc": "艾尔古纳和红海全日风筝探险。发现秘密平水泻湖和世界级风筝点。",
+      "metaTitle": "艾尔阿赫亚风筝探险 — 发现隐秘景点 | HolidaysAS",
+      "metaDesc": "艾尔阿赫亚和红海全日风筝探险。发现秘密平水泻湖和世界级风筝点。",
       "badge": "风筝探险",
       "title": "追风逐浪\n横越红海",
       "subtitle": "沿埃及最壮观海岸线的多点风筝冒险——适合所有骑行水平。",
@@ -130,14 +137,14 @@
         "装备可租赁"
       ],
       "spotsHeading": "主要景点",
-      "spots": ["艾尔古纳泻湖", "阿布索马", "萨法加湾", "索马湾", "米纳海滩"]
+      "spots": ["阿布索马", "萨法加湾", "索马湾", "米纳海滩"]
     },
     "rent": {
-      "metaTitle": "艾尔古纳汽车、摩托车和踏板车租赁 | HolidaysAS",
-      "metaDesc": "艾尔古纳经济实惠的汽车、踏板车和摩托车租赁。按自己的节奏探索红海。",
-      "badge": "艾尔古纳租赁",
-      "title": "以您的方式\n探索艾尔古纳",
-      "subtitle": "便捷实惠的租赁服务，让您按自己的日程探索艾尔古纳和红海海岸。",
+      "metaTitle": "艾尔阿赫亚汽车、摩托车和踏板车租赁 | HolidaysAS",
+      "metaDesc": "艾尔阿赫亚经济实惠的汽车、踏板车和摩托车租赁。按自己的节奏探索红海。",
+      "badge": "艾尔阿赫亚租赁",
+      "title": "以您的方式\n探索艾尔阿赫亚",
+      "subtitle": "便捷实惠的租赁服务，让您按自己的日程探索艾尔阿赫亚和红海海岸。",
       "carsHeading": "汽车",
       "cars": [
         { "model": "经济型（如 Kia Picanto）", "price": "25 € / 天" },
@@ -154,7 +161,7 @@
         { "model": "150cc摩托车", "price": "20 € / 天" },
         { "model": "250cc摩托车", "price": "30 € / 天" }
       ],
-      "note": "* 价格含头盔和基本保险。需有效驾驶执照。艾尔古纳酒店内免费送达。"
+      "note": "* 价格含头盔和基本保险。需有效驾驶执照。艾尔阿赫亚酒店内免费送达。"
     }
   }
 }

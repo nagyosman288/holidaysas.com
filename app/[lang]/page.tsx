@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import heroDesktop from "@/assets/hero-desktop.jpg";
 import { HeroBackground } from "@/components/hero-background";
@@ -139,10 +139,9 @@ const tones = {
 } as const;
 
 /*
- * Each pill sits in a fixed 48px slot (see Slot). When it opens it floats above its
- * neighbours (z-index) instead of pushing them, so nothing ever moves or wraps.
- * The open width is capped by the slot's --cap so the pill stays on screen;
- * longer text wraps to a second line inside the pill.
+ * Pills sit in one vertical column on the start side (see IconColumn) and open
+ * toward the middle of the page. The open width is capped by --cap so they stay on screen:
+ * 100vw - page padding (40) - own icon (48) - safety (8).
  */
 const revealOuter =
   "max-w-0 overflow-hidden opacity-0 transition-[max-width,opacity] duration-500 ease-out " +
@@ -153,34 +152,12 @@ const revealOuter =
 const revealInner = "w-max max-w-[min(20rem,var(--cap))] py-1.5 leading-tight";
 
 const pillBase =
-  "group absolute top-0 inline-flex min-h-12 items-center overflow-hidden rounded-[1.5rem] outline-none " +
-  "transition-colors duration-300 hover:z-20 focus-visible:z-20 data-[open]:z-20 focus-visible:ring-2 focus-visible:ring-bronze";
+  "group inline-flex min-h-12 items-center overflow-hidden rounded-[1.5rem] outline-none [--cap:calc(100vw-96px)] " +
+  "transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-bronze";
 
-/** Normal pills grow toward the end; a `flip` pill (last in a row, phones only) grows toward the start. */
-const growEnd = { pill: "start-0", text: "pe-5" };
-const growFlip = {
-  pill: "start-0 max-md:start-auto max-md:end-0 max-md:flex-row-reverse",
-  text: "pe-5 max-md:pe-0 max-md:ps-5",
-};
-
-/**
- * Fixed 48px slot. `index` = position in the row (gap 10px).
- * --cap = room left to the screen edge: 100vw - page padding (40) - slots before - own icon (48) - safety (8).
- * A flipped slot on phones may only grow back over the slots before it.
- */
-function Slot({ index, flip, children }: { index: number; flip?: boolean; children: ReactNode }) {
-  const vars = {
-    "--cap-end": `calc(100vw - ${96 + index * 58}px)`,
-    "--cap-start": `${index * 58 - 8}px`,
-  } as CSSProperties;
-  return (
-    <div
-      style={vars}
-      className={`relative size-12 shrink-0 [--cap:var(--cap-end)] ${flip ? "max-md:[--cap:var(--cap-start)]" : ""}`}
-    >
-      {children}
-    </div>
-  );
+/** One icon per row, on the start side (left in LTR, right in RTL) */
+function IconColumn({ children }: { children: ReactNode }) {
+  return <div className="flex flex-col items-start gap-2">{children}</div>;
 }
 
 function IconLink({
@@ -188,27 +165,24 @@ function IconLink({
   external,
   tone,
   icon,
-  flip,
   children,
 }: {
   href: string;
   external?: boolean;
   tone: keyof typeof tones;
   icon: ReactNode;
-  flip?: boolean;
   children: ReactNode;
 }) {
-  const grow = flip ? growFlip : growEnd;
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       data-reveal=""
-      className={`${pillBase} ${grow.pill} ${tones[tone]} text-sm font-medium tracking-wide`}
+      className={`${pillBase} ${tones[tone]} text-sm font-medium tracking-wide`}
     >
       <span className="grid size-12 shrink-0 place-items-center">{icon}</span>
       <span className={revealOuter}>
-        <span className={`${revealInner} ${grow.text} block`}>{children}</span>
+        <span className={`${revealInner} pe-5 block`}>{children}</span>
       </span>
     </a>
   );
@@ -216,10 +190,10 @@ function IconLink({
 
 function IconChip({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
-    <div tabIndex={0} data-reveal="" className={`${pillBase} ${growEnd.pill} ${tones.light} cursor-default`}>
+    <div tabIndex={0} data-reveal="" className={`${pillBase} ${tones.light} cursor-default`}>
       <span className="grid size-12 shrink-0 place-items-center text-ink">{icon}</span>
       <span className={revealOuter}>
-        <span className={`${revealInner} ${growEnd.text} flex flex-col gap-0.5`}>
+        <span className={`${revealInner} pe-5 flex flex-col gap-0.5`}>
           <span className="eyebrow text-[0.62rem] text-bronze">{label}</span>
           <span className="text-[13px] text-ink">{value}</span>
         </span>
@@ -254,10 +228,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         {/* Header */}
         <header className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 pt-6 md:px-10 md:pt-8">
-          <a href={`/${lang}`} dir="ltr" className="flex flex-col leading-none">
-            <span className="font-display text-[1.7rem] font-semibold tracking-tight text-ink">
+          <div dir="ltr" className="flex flex-col items-start leading-none">
+            <a href={`/${lang}`} className="font-display text-[1.7rem] font-semibold tracking-tight text-ink">
               Holidays<span className="text-bronze">AS</span>
-            </span>
+            </a>
             {/* Mobile only: "Select" under the logo */}
             <span className="md:hidden py-1 font-display text-[24px] font-semibold tracking-tight text-black">
               Select
@@ -265,7 +239,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <span className="mt-1 text-[7px] font-medium uppercase tracking-[0.3em] text-ink/55">
               by {site.brand}
             </span>
-          </a>
+          </div>
 
           <DesktopNav lang={lang} t={t} activePage="home" />
 
@@ -285,14 +259,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </header>
 
-        {/* Headline (start-aligned, leaves the photo clear) */}
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-16 md:justify-center md:px-10 md:pt-20 md:pb-16">
-          <div className="max-w-xl">
+        {/* Centered headline; icons in a column on the start side */}
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center px-5 pt-12 pb-10 text-center md:min-h-[45rem] md:px-10 md:pt-6 md:pb-16">
+          <div className="flex max-w-xl flex-col items-center">
             <p className="eyebrow whitespace-nowrap text-ink/70 max-sm:text-[min(0.72rem,2.55vw)] max-sm:tracking-[0.06em]">
               {t.badge}
             </p>
 
-            <h1 className="font-display mt-4 text-[min(7vw,2.6rem)] leading-[1.08] font-medium tracking-[-0.01em] text-ink sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="font-display mt-4 text-[min(7vw,2.6rem)] leading-[1.08] font-medium tracking-[-0.01em] text-ink sm:mt-5 sm:text-5xl lg:text-[3.6rem] rtl:lg:text-[2.8rem]">
               {t.heroTitle}
             </h1>
 
@@ -300,74 +274,52 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t.heroSubtitle}
             </p>
 
+            <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-balance text-ink/75 sm:max-w-md sm:text-sm">
+              {t.locationNote}
+            </p>
+
             {/* Visits counter */}
-            <div className="mt-4 inline-flex items-baseline gap-1.5 rounded-full bg-ink/8 px-4 py-1.5">
+            <div className="mt-4 inline-flex items-baseline gap-1.5 rounded-full bg-shell/85 px-4 py-1.5">
               <span className="font-display text-lg font-semibold text-bronze" dir="ltr">{t.visits}</span>
               <span className="text-xs font-medium text-ink/60">{t.visitsLabel}</span>
             </div>
-
-            <div className="mt-6 flex flex-nowrap items-center gap-2.5 sm:mt-8">
-              <Slot index={0}>
-                <IconLink href={site.whatsApp.link} external tone="whatsapp" icon={icons.chat}>
-                  {t.ctaWhatsApp}
-                </IconLink>
-              </Slot>
-              <Slot index={1}>
-                <IconLink href={`tel:${site.phone.e164}`} tone="light" icon={icons.phone}>
-                  <span dir="ltr">{site.phone.display}</span>
-                </IconLink>
-              </Slot>
-            </div>
-
-            {/* ── Service page quick links — icon only, text on hover ── */}
-            <div className="mt-3 flex flex-nowrap items-center gap-2.5">
-              <Slot index={0}>
-                <IconLink href={`/${lang}/kite-school`} tone="light" icon={icons.kite}>
-                  {t.nav.kiteSchool}
-                </IconLink>
-              </Slot>
-              <Slot index={1}>
-                <IconLink href={`/${lang}/studios`} tone="light" icon={icons.bed}>
-                  {t.nav.studios}
-                </IconLink>
-              </Slot>
-              <Slot index={2}>
-                <IconLink href={`/${lang}/transport`} tone="light" icon={icons.van}>
-                  {t.nav.transport}
-                </IconLink>
-              </Slot>
-              <Slot index={3}>
-                <IconLink href={`/${lang}/kite-safari`} tone="light" icon={icons.compass}>
-                  {t.nav.kiteSafari}
-                </IconLink>
-              </Slot>
-              <Slot index={4} flip>
-                <IconLink href={`/${lang}/rent`} tone="light" icon={icons.key} flip>
-                  {t.nav.rent}
-                </IconLink>
-              </Slot>
-            </div>
           </div>
-        </div>
 
-        {/* Booking chips (start-aligned) */}
-        <div className="mx-auto w-full max-w-7xl px-5 pt-10 pb-8 md:px-10 md:pb-12">
-          {/* One line of four fixed slots: an open pill floats over its neighbours */}
-          <div className="flex flex-nowrap items-center gap-2.5">
-            <Slot index={0}>
+          {/* Icons — contact, services and booking groups in one vertical column; text shows on hover / focus / tap */}
+          <div className="mt-6 flex flex-col gap-8 self-start md:absolute md:start-10 md:top-8 md:mt-0">
+            <IconColumn>
+              <IconLink href={site.whatsApp.link} external tone="whatsapp" icon={icons.chat}>
+                {t.ctaWhatsApp}
+              </IconLink>
+              <IconLink href={`tel:${site.phone.e164}`} tone="light" icon={icons.phone}>
+                <span dir="ltr">{site.phone.display}</span>
+              </IconLink>
+            </IconColumn>
+            <IconColumn>
+              <IconLink href={`/${lang}/kite-school`} tone="light" icon={icons.kite}>
+                {t.nav.kiteSchool}
+              </IconLink>
+              <IconLink href={`/${lang}/studios`} tone="light" icon={icons.bed}>
+                {t.nav.studios}
+              </IconLink>
+              <IconLink href={`/${lang}/transport`} tone="light" icon={icons.van}>
+                {t.nav.transport}
+              </IconLink>
+              <IconLink href={`/${lang}/kite-safari`} tone="light" icon={icons.compass}>
+                {t.nav.kiteSafari}
+              </IconLink>
+              <IconLink href={`/${lang}/rent`} tone="light" icon={icons.key}>
+                {t.nav.rent}
+              </IconLink>
+            </IconColumn>
+            <IconColumn>
               <IconChip icon={icons.pin} label={t.filter.destination} value={t.filter.destinationPlaceholder} />
-            </Slot>
-            <Slot index={1}>
               <IconChip icon={icons.villa} label={t.filter.stayType} value={t.filter.stayTypePlaceholder} />
-            </Slot>
-            <Slot index={2}>
               <IconChip icon={icons.guests} label={t.filter.guests} value={t.filter.guestsPlaceholder} />
-            </Slot>
-            <Slot index={3} flip>
-              <IconLink href={site.whatsApp.link} external tone="bronze" icon={icons.arrow} flip>
+              <IconLink href={site.whatsApp.link} external tone="bronze" icon={icons.arrow}>
                 {t.filter.submit}
               </IconLink>
-            </Slot>
+            </IconColumn>
           </div>
         </div>
       </section>

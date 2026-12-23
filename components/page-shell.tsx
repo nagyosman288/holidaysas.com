@@ -80,10 +80,10 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
           {/* Main row */}
           <div className="flex items-center gap-4 py-3">
             {/* Logo */}
-            <a href={`/${lang}`} dir="ltr" className="flex flex-col leading-none shrink-0">
-              <span className="font-display text-[1.4rem] font-semibold tracking-tight text-ink">
+            <div dir="ltr" className="flex flex-col items-start leading-none shrink-0">
+              <a href={`/${lang}`} className="font-display text-[1.4rem] font-semibold tracking-tight text-ink">
                 Holidays<span className="text-bronze">AS</span>
-              </span>
+              </a>
               {/* Mobile only: "Select" under the logo */}
               <span className="md:hidden py-1 font-display text-[24px] font-semibold tracking-tight text-black">
                 Select
@@ -91,7 +91,7 @@ export function PageShell({ lang, t, activePage, children, jsonLd }: Props) {
               <span className="mt-0.5 text-[7px] font-medium uppercase tracking-[0.3em] text-ink/35">
                 by {site.brand}
               </span>
-            </a>
+            </div>
 
             <DesktopNav lang={lang} t={t} activePage={activePage} />
 
